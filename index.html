@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BowlMaster — профессиональный подбор чаш для мультиварок любых брендов</title>
+    <meta name="description" content="BowlMaster: кроссбрендовый подбор оригинальных чаш и точных аналогов для мультиварок любых брендов, включая редкие и архивные модели. В наличии 200–300 моделей. Отправка по всей России через Авито Доставку.">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --whatsapp: #22c55e;
+            --avito: #00aaff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 16px;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 36px 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 26px;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+        header p {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+        .header-banner {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: block;
+            background: #ffffff;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .stat-num {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .stat-desc {
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .section {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 20px;
+            margin-bottom: 14px;
+            color: var(--primary);
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-wa { background-color: var(--whatsapp); }
+        .btn-avito { background-color: var(--avito); }
+        .measure-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+        .measure-list li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .measure-list li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .brands {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .brand-tag {
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+        .brand-tag-more {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-color: #bfdbfe;
+            font-weight: 600;
+        }
+        details.models-accordion {
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+        details.models-accordion summary {
+            padding: 14px 16px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--primary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        details.models-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+        details.models-accordion summary::after {
+            content: "▼";
+            font-size: 12px;
+            color: var(--muted);
+            transition: transform 0.2s;
+        }
+        details.models-accordion[open] summary::after {
+            transform: rotate(180deg);
+        }
+        details.models-accordion[open] summary {
+            border-bottom: 1px solid var(--border);
+            background: #f1f5f9;
+        }
+        .models-content {
+            padding: 16px;
+            background: #ffffff;
+        }
+        .models-search-row {
+            display: flex;
+            gap: 8px;
+        }
+        .models-search-row input {
+            flex: 1;
+        }
+        .btn-search {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-search:hover { opacity: 0.9; }
+        .btn-clear {
+            background-color: #e2e8f0;
+            color: #334155;
+            border: none;
+            border-radius: 8px;
+            padding: 0 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+        }
+        .search-status {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 8px;
+            min-height: 18px;
+        }
+        .models-search-wrap {
+            margin-bottom: 12px;
+        }
+        .models-scroll {
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .brand-group {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .brand-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .brand-group-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .model-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .model-chip {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 12px;
+            color: #334155;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .model-chip:hover {
+            background: #eff6ff;
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .no-results {
+            display: none;
+            font-size: 14px;
+            color: var(--muted);
+            padding: 12px 0;
+        }
+        .note {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            padding: 12px 0 24px;
+        }
+        @media (max-width: 540px) {
+            .btn-group { grid-template-columns: 1fr; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="badge">BowlMaster: Топ-эксперт по подбору чаш в России</div>
+        <h1>Кроссбрендовый подбор чаш для мультиварок любых брендов, включая редкие и архивные модели</h1>
+        <p>Оригиналы и проверенные аналоги с гарантией совместимости по высоте и диаметру. Легкий и бесплатный возврат, если что-то не понравится при "примерке" чаши в ПВЗ.</p>
+        <img src="Типы%20покрытий%20чаш%20мультиварок.jpg" alt="Типы покрытий чаш мультиварок" class="header-banner">
+    </header>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-num">200–300 чаш</div>
+            <div class="stat-desc">Широкий ассортимент, большинство чаш в наличии, либо под заказ</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">2 500 – 4 500 ₽</div>
+            <div class="stat-desc">Средний диапазон стоимости в зависимости от модели и покрытия</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">Любые бренды</div>
+            <div class="stat-desc">От массовых моделей до редких и архивных, китайских, российских и европейских</div>
+        </div>
+    </div>
+
+    <div class="section" id="order-section">
+        <h2>Оставить заявку на подбор</h2>
+        <p style="font-size: 15px; color: var(--muted); margin-bottom: 16px;">
+            Заполните поля ниже — текст заявки сформируется автоматически для отправки в WhatsApp или профиль Авито.
+        </p>
+
+        <div class="form-group">
+            <label for="model">Бренд и точная модель мультиварки *</label>
+            <input type="text" id="model" placeholder="Например: Panasonic SR-MHS181, Redmond RMC-M20 или Polaris PMC 0517AD">
+        </div>
+
+        <div class="form-group">
+            <label for="dims">Размеры старой чаши, если модель редкая или неизвестна (необязательно)</label>
+            <input type="text" id="dims" placeholder="Высота (мм), верхний диаметр по краю бортика (мм)">
+        </div>
+
+        <div class="form-group">
+            <label for="wishes">Дополнительные пожелания (необязательно)</label>
+            <input type="text" id="wishes" placeholder="Например: керамика, антипригарное, Daikin, нержавейка, чаша весом более 400 гр., и т.п.">
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn btn-wa" onclick="sendToWhatsApp()">Отправить в WhatsApp</button>
+            <a id="avito-link" href="#" target="_blank" rel="noopener" class="btn btn-avito" onclick="copyTextForAvito()">Перейти в профиль Авито</a>
+        </div>
+        <p id="copy-status" class="note"></p>
+    </div>
+
+    <div class="section">
+        <h2>Как правильно измерить редкую чашу</h2>
+        <p style="font-size: 15px; color: var(--muted);">
+            Если модель мультиварки редкая или стерлась наклейка на корпусе, для точного подбора понадобятся 2 замера:
+        </p>
+        <ul class="measure-list">
+            <li><strong>Высота чаши (строго в мм!):</strong> строго по вертикали от стола до верхнего края бортика.</li>
+            <li><strong>Наружный диаметр по бортику (строго в мм!):</strong> от внешнего края до внешнего края через центр.</li>
+        </ul>
+        <p class="note">Совет: если затрудняетесь в определении модели, то можно прислать фото шильдика (наклейки) на дне мультиварки.</p>
+    </div>
+
+    <div class="section">
+        <h2>С какими брендами, в том числе, я работаю:</h2>
+        <p style="font-size: 15px; color: var(--muted);">Подбираю оригиналы и аналоги для большинства популярных и редких производителей мультиварок и скороварок:</p>
+        <div class="brands">
+            <span class="brand-tag">Redmond</span>
+            <span class="brand-tag">Polaris</span>
+            <span class="brand-tag">Tefal</span>
+            <span class="brand-tag">Moulinex</span>
+            <span class="brand-tag">Philips</span>
+            <span class="brand-tag">Panasonic</span>
+            <span class="brand-tag">Bork</span>
+            <span class="brand-tag">Midea</span>
+            <span class="brand-tag">Vitek</span>
+            <span class="brand-tag">Marta</span>
+            <span class="brand-tag">Scarlett</span>
+            <span class="brand-tag">SUPRA</span>
+            <span class="brand-tag">Mystery</span>
+            <span class="brand-tag">Maxwell</span>
+            <span class="brand-tag">UNIT</span>
+            <span class="brand-tag">Brand</span>
+            <span class="brand-tag">Stadler Form</span>
+            <span class="brand-tag">Endever</span>
+            <span class="brand-tag">Kitfort</span>
+            <span class="brand-tag">Xiaomi</span>
+            <span class="brand-tag">DEXP</span>
+            <span class="brand-tag">BBK</span>
+            <span class="brand-tag">Galaxy</span>
+            <span class="brand-tag">CENTEK</span>
+            <span class="brand-tag">Sinbo</span>
+            <span class="brand-tag">Rondell</span>
+            <span class="brand-tag">Vitesse</span>
+            <span class="brand-tag">Bosch</span>
+            <span class="brand-tag">Braun</span>
+            <span class="brand-tag">Kenwood</span>
+            <span class="brand-tag">Electrolux</span>
+            <span class="brand-tag">De'Longhi</span>
+            <span class="brand-tag">Gorenje</span>
+            <span class="brand-tag">Hansa</span>
+            <span class="brand-tag">Indesit</span>
+            <span class="brand-tag">Hotpoint-Ariston</span>
+            <span class="brand-tag">Zanussi</span>
+            <span class="brand-tag">LG</span>
+            <span class="brand-tag">Samsung</span>
+            <span class="brand-tag">Daewoo</span>
+            <span class="brand-tag">Toshiba</span>
+            <span class="brand-tag">Sharp</span>
+            <span class="brand-tag">Hitachi</span>
+            <span class="brand-tag">Sanyo</span>
+            <span class="brand-tag">Aresa</span>
+            <span class="brand-tag">Atlanta</span>
+            <span class="brand-tag">Binaton</span>
+            <span class="brand-tag">Delta</span>
+            <span class="brand-tag">Energy</span>
+            <span class="brand-tag">First</span>
+            <span class="brand-tag">Gelar</span>
+            <span class="brand-tag">GoldStar</span>
+            <span class="brand-tag">Hyundai</span>
+            <span class="brand-tag">Irit</span>
+            <span class="brand-tag">Kelli</span>
+            <span class="brand-tag">Leran</span>
+            <span class="brand-tag">Lumme</span>
+            <span class="brand-tag">Magnum</span>
+            <span class="brand-tag">Rolsen</span>
+            <span class="brand-tag">Saturn</span>
+            <span class="brand-tag">Smile</span>
+            <span class="brand-tag">Starwind</span>
+            <span class="brand-tag">Ves Electric</span>
+            <span class="brand-tag">Viconte</span>
+            <span class="brand-tag">Zigmund & Shtain</span>
+            <span class="brand-tag">Добрыня</span>
+            <span class="brand-tag brand-tag-more">И другие редкие бренды</span>
+        </div>
+
+        <details class="models-accordion" id="models-details">
+            <summary>База мультиварок: посмотреть 766 моделей уже известных мне мультиварок по брендам</summary>
+            <div class="models-content">
+                <div class="models-search-wrap">
+                    <div class="models-search-row">
+                        <input type="search" id="model-search" placeholder="Введите бренд или модель (например: U500, RMC-M20, HD3737)..." autocomplete="off">
+                        <button type="button" class="btn-search" id="search-btn">Найти</button>
+                        <button type="button" class="btn-clear" id="clear-btn" title="Сбросить поиск">✕</button>
+                    </div>
+                    <div id="search-status" class="search-status"></div>
+                    <p class="note" style="margin-top: 4px;">Нажмите на нужную модель в списке — она сразу подставится в форму заявки выше.</p>
+                </div>
+                <div id="models-no-results" class="no-results">Точного совпадения в быстром списке нет — просто укажите модель и размеры в форме выше, я подберу вариант вручную.</div>
+                <div class="models-scroll" id="models-list">
+            <div class="brand-group" data-brand="aizhufu">
+                <div class="brand-group-title">Aizhufu</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Aizhufu AZF-A100" onclick="selectModel(this)">AZF-A100</button></div>
+            </div>
+            <div class="brand-group" data-brand="akai">
+                <div class="brand-group-title">Akai</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Akai TM-1120R" onclick="selectModel(this)">TM-1120R</button></div>
+            </div>
+            <div class="brand-group" data-brand="ambiano">
+                <div class="brand-group-title">Ambiano</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Ambiano KY-318A" onclick="selectModel(this)">KY-318A</button></div>
+            </div>
+            <div class="brand-group" data-brand="arc">
+                <div class="brand-group-title">ARC</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="ARC Ultimate 4L" onclick="selectModel(this)">Ultimate 4L</button><button type="button" class="model-chip" data-full="ARC QDL-414A" onclick="selectModel(this)">QDL-414A</button><button type="button" class="model-chip" data-full="ARC QDL-414C" onclick="selectModel(this)">QDL-414C</button><button type="button" class="model-chip" data-full="ARC QDL-414D" onclick="selectModel(this)">QDL-414D</button><button type="button" class="model-chip" data-full="ARC QDL-414D GIFT" onclick="selectModel(this)">QDL-414D GIFT</button><button type="button" class="model-chip" data-full="ARC QDL-414G" onclick="selectModel(this)">QDL-414G</button><button type="button" class="model-chip" data-full="ARC QDL-514A" onclick="selectModel(this)">QDL-514A</button><button type="button" class="model-chip" data-full="ARC QDL-514C" onclick="selectModel(this)">QDL-514C</button><button type="button" class="model-chip" data-full="ARC QDL-514D" onclick="selectModel(this)">QDL-514D</button><button type="button" class="model-chip" data-full="ARC QDL-514D GIFT" onclick="selectModel(this)">QDL-514D GIFT</button><button type="button" class="model-chip" data-full="ARC QDL-614A" onclick="selectModel(this)">QDL-614A</button><button type="button" class="model-chip" data-full="ARC QDL-614C" onclick="selectModel(this)">QDL-614C</button><button type="button" class="model-chip" data-full="ARC QDL-614D" onclick="selectModel(this)">QDL-614D</button><button type="button" class="model-chip" data-full="ARC QDL-614D GIFT" onclick="selectModel(this)">QDL-614D GIFT</button><button type="button" class="model-chip" data-full="ARC DSB40-800F" onclick="selectModel(this)">DSB40-800F</button><button type="button" class="model-chip" data-full="ARC DSB40-800B9" onclick="selectModel(this)">DSB40-800B9</button><button type="button" class="model-chip" data-full="ARC DSB50-900F" onclick="selectModel(this)">DSB50-900F</button><button type="button" class="model-chip" data-full="ARC DSB50-900F1" onclick="selectModel(this)">DSB50-900F1</button><button type="button" class="model-chip" data-full="ARC DSB50-900B9" onclick="selectModel(this)">DSB50-900B9</button><button type="button" class="model-chip" data-full="ARC DSB60-1000F" onclick="selectModel(this)">DSB60-1000F</button><button type="button" class="model-chip" data-full="ARC DSB60-1000F1" onclick="selectModel(this)">DSB60-1000F1</button><button type="button" class="model-chip" data-full="ARC DSB60-1000B9" onclick="selectModel(this)">DSB60-1000B9</button></div>
+            </div>
+            <div class="brand-group" data-brand="atlanta">
+                <div class="brand-group-title">Atlanta</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Atlanta ATH-593" onclick="selectModel(this)">ATH-593</button><button type="button" class="model-chip" data-full="Atlanta ATH-595" onclick="selectModel(this)">ATH-595</button><button type="button" class="model-chip" data-full="Atlanta ATH-596" onclick="selectModel(this)">ATH-596</button><button type="button" class="model-chip" data-full="Atlanta ATH-1616" onclick="selectModel(this)">ATH-1616</button></div>
+            </div>
+            <div class="brand-group" data-brand="binatone">
+                <div class="brand-group-title">Binatone</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Binatone MUC-2130" onclick="selectModel(this)">MUC-2130</button></div>
+            </div>
+            <div class="brand-group" data-brand="bork">
+                <div class="brand-group-title">Bork</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Bork U400" onclick="selectModel(this)">U400</button><button type="button" class="model-chip" data-full="Bork U500" onclick="selectModel(this)">U500</button><button type="button" class="model-chip" data-full="Bork U600" onclick="selectModel(this)">U600</button><button type="button" class="model-chip" data-full="Bork U601" onclick="selectModel(this)">U601</button></div>
+            </div>
+            <div class="brand-group" data-brand="bosch">
+                <div class="brand-group-title">Bosch</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Bosch MUC22B42RU" onclick="selectModel(this)">MUC22B42RU</button><button type="button" class="model-chip" data-full="Bosch MUC24B64RU" onclick="selectModel(this)">MUC24B64RU</button><button type="button" class="model-chip" data-full="Bosch MUC48B68" onclick="selectModel(this)">MUC48B68</button></div>
+            </div>
+            <div class="brand-group" data-brand="boulle">
+                <div class="brand-group-title">Boulle</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Boulle MP-5L" onclick="selectModel(this)">MP-5L</button></div>
+            </div>
+            <div class="brand-group" data-brand="brand">
+                <div class="brand-group-title">Brand</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Brand 502" onclick="selectModel(this)">502</button><button type="button" class="model-chip" data-full="Brand 6051" onclick="selectModel(this)">6051</button><button type="button" class="model-chip" data-full="Brand 6060" onclick="selectModel(this)">6060</button><button type="button" class="model-chip" data-full="Brand 37501" onclick="selectModel(this)">37501</button></div>
+            </div>
+            <div class="brand-group" data-brand="centek">
+                <div class="brand-group-title">Centek</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Centek CT-1472" onclick="selectModel(this)">CT-1472</button><button type="button" class="model-chip" data-full="Centek CT-1478" onclick="selectModel(this)">CT-1478</button><button type="button" class="model-chip" data-full="Centek CT-1490" onclick="selectModel(this)">CT-1490</button><button type="button" class="model-chip" data-full="Centek CT-1495" onclick="selectModel(this)">CT-1495</button><button type="button" class="model-chip" data-full="Centek CT-1498" onclick="selectModel(this)">CT-1498</button></div>
+            </div>
+            <div class="brand-group" data-brand="comfee">
+                <div class="brand-group-title">Comfee</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Comfee CF-MC9501" onclick="selectModel(this)">CF-MC9501</button><button type="button" class="model-chip" data-full="Comfee CF-MC9502" onclick="selectModel(this)">CF-MC9502</button></div>
+            </div>
+            <div class="brand-group" data-brand="daewoo">
+                <div class="brand-group-title">Daewoo</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Daewoo DMC-200" onclick="selectModel(this)">DMC-200</button></div>
+            </div>
+            <div class="brand-group" data-brand="delfa">
+                <div class="brand-group-title">Delfa</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Delfa DMC-301" onclick="selectModel(this)">DMC-301</button></div>
+            </div>
+            <div class="brand-group" data-brand="delta lux">
+                <div class="brand-group-title">Delta Lux</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Delta Lux DL-6525" onclick="selectModel(this)">DL-6525</button></div>
+            </div>
+            <div class="brand-group" data-brand="dexp">
+                <div class="brand-group-title">DEXP</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="DEXP PC-100" onclick="selectModel(this)">PC-100</button></div>
+            </div>
+            <div class="brand-group" data-brand="dobrynya">
+                <div class="brand-group-title">Dobrynya</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Dobrynya DO-1010" onclick="selectModel(this)">DO-1010</button></div>
+            </div>
+            <div class="brand-group" data-brand="elgreen">
+                <div class="brand-group-title">Elgreen</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Elgreen EL-S5013" onclick="selectModel(this)">EL-S5013</button><button type="button" class="model-chip" data-full="Elgreen EL-5508" onclick="selectModel(this)">EL-5508</button></div>
+            </div>
+            <div class="brand-group" data-brand="endever">
+                <div class="brand-group-title">Endever</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Endever Vita-60" onclick="selectModel(this)">Vita-60</button><button type="button" class="model-chip" data-full="Endever Vita-75" onclick="selectModel(this)">Vita-75</button><button type="button" class="model-chip" data-full="Endever Vita-80" onclick="selectModel(this)">Vita-80</button><button type="button" class="model-chip" data-full="Endever Vita-95" onclick="selectModel(this)">Vita-95</button><button type="button" class="model-chip" data-full="Endever Vita-98" onclick="selectModel(this)">Vita-98</button><button type="button" class="model-chip" data-full="Endever Vita-110" onclick="selectModel(this)">Vita-110</button><button type="button" class="model-chip" data-full="Endever Vita-131" onclick="selectModel(this)">Vita-131</button></div>
+            </div>
+            <div class="brand-group" data-brand="energy">
+                <div class="brand-group-title">Energy</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Energy EN-227" onclick="selectModel(this)">EN-227</button><button type="button" class="model-chip" data-full="Energy EN-228" onclick="selectModel(this)">EN-228</button><button type="button" class="model-chip" data-full="Energy EN-229" onclick="selectModel(this)">EN-229</button></div>
+            </div>
+            <div class="brand-group" data-brand="fiesta">
+                <div class="brand-group-title">Fiesta</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Fiesta MV12N-900-5" onclick="selectModel(this)">MV12N-900-5</button></div>
+            </div>
+            <div class="brand-group" data-brand="first">
+                <div class="brand-group-title">FIRST</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="FIRST FA-5130 Austria" onclick="selectModel(this)">FA-5130 Austria</button></div>
+            </div>
+            <div class="brand-group" data-brand="gemlux">
+                <div class="brand-group-title">Gemlux</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Gemlux GL-PC-61" onclick="selectModel(this)">GL-PC-61</button></div>
+            </div>
+            <div class="brand-group" data-brand="gorenje">
+                <div class="brand-group-title">Gorenje</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Gorenje MCB 6 BA" onclick="selectModel(this)">MCB 6 BA</button><button type="button" class="model-chip" data-full="Gorenje MCB 6 BB" onclick="selectModel(this)">MCB 6 BB</button></div>
+            </div>
+            <div class="brand-group" data-brand="home element">
+                <div class="brand-group-title">Home Element</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Home Element HE-MC660" onclick="selectModel(this)">HE-MC660</button><button type="button" class="model-chip" data-full="Home Element HE-MC661" onclick="selectModel(this)">HE-MC661</button></div>
+            </div>
+            <div class="brand-group" data-brand="hyundai">
+                <div class="brand-group-title">Hyundai</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Hyundai HYMC-1610" onclick="selectModel(this)">HYMC-1610</button></div>
+            </div>
+            <div class="brand-group" data-brand="joyoung / supor">
+                <div class="brand-group-title">Joyoung / Supor</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Joyoung / Supor B601T-30FS7H" onclick="selectModel(this)">B601T-30FS7H</button><button type="button" class="model-chip" data-full="Joyoung / Supor B601T-30F5G" onclick="selectModel(this)">B601T-30F5G</button><button type="button" class="model-chip" data-full="Joyoung / Supor B601T-30F5K" onclick="selectModel(this)">B601T-30F5K</button><button type="button" class="model-chip" data-full="Joyoung / Supor CYSB50YCW10D-100" onclick="selectModel(this)">CYSB50YCW10D-100</button><button type="button" class="model-chip" data-full="Joyoung / Supor CYSB50YCW10DJ-100" onclick="selectModel(this)">CYSB50YCW10DJ-100</button></div>
+            </div>
+            <div class="brand-group" data-brand="kitfort">
+                <div class="brand-group-title">Kitfort</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Kitfort KT-202" onclick="selectModel(this)">KT-202</button></div>
+            </div>
+            <div class="brand-group" data-brand="kraft">
+                <div class="brand-group-title">Kraft</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Kraft KF-MC150" onclick="selectModel(this)">KF-MC150</button></div>
+            </div>
+            <div class="brand-group" data-brand="landlife">
+                <div class="brand-group-title">LandLife</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="LandLife YBD40-80A" onclick="selectModel(this)">YBD40-80A</button><button type="button" class="model-chip" data-full="LandLife YBD40-80A1" onclick="selectModel(this)">YBD40-80A1</button><button type="button" class="model-chip" data-full="LandLife YBW40-80A" onclick="selectModel(this)">YBW40-80A</button><button type="button" class="model-chip" data-full="LandLife YBW40-80A1" onclick="selectModel(this)">YBW40-80A1</button><button type="button" class="model-chip" data-full="LandLife YBD50-90A" onclick="selectModel(this)">YBD50-90A</button><button type="button" class="model-chip" data-full="LandLife YBD50-90A1" onclick="selectModel(this)">YBD50-90A1</button><button type="button" class="model-chip" data-full="LandLife YBE50-90A" onclick="selectModel(this)">YBE50-90A</button><button type="button" class="model-chip" data-full="LandLife YBU50-90A1" onclick="selectModel(this)">YBU50-90A1</button><button type="button" class="model-chip" data-full="LandLife YBW50-90A" onclick="selectModel(this)">YBW50-90A</button><button type="button" class="model-chip" data-full="LandLife YBD60-100A" onclick="selectModel(this)">YBD60-100A</button><button type="button" class="model-chip" data-full="LandLife YBD60-100A1" onclick="selectModel(this)">YBD60-100A1</button><button type="button" class="model-chip" data-full="LandLife YBE60-100A" onclick="selectModel(this)">YBE60-100A</button><button type="button" class="model-chip" data-full="LandLife YBU60-100A" onclick="selectModel(this)">YBU60-100A</button><button type="button" class="model-chip" data-full="LandLife YBW60-100A" onclick="selectModel(this)">YBW60-100A</button><button type="button" class="model-chip" data-full="LandLife YBW60-100A1" onclick="selectModel(this)">YBW60-100A1</button><button type="button" class="model-chip" data-full="LandLife YBW80-125A" onclick="selectModel(this)">YBW80-125A</button><button type="button" class="model-chip" data-full="LandLife YBM6002" onclick="selectModel(this)">YBM6002</button><button type="button" class="model-chip" data-full="LandLife YBM6002 black" onclick="selectModel(this)">YBM6002 black</button></div>
+            </div>
+            <div class="brand-group" data-brand="lentel">
+                <div class="brand-group-title">Lentel</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Lentel RC-50DPS" onclick="selectModel(this)">RC-50DPS</button></div>
+            </div>
+            <div class="brand-group" data-brand="leran">
+                <div class="brand-group-title">Leran</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Leran MC50A" onclick="selectModel(this)">MC50A</button><button type="button" class="model-chip" data-full="Leran MCR-5021" onclick="selectModel(this)">MCR-5021</button><button type="button" class="model-chip" data-full="Leran MCR-5064PR" onclick="selectModel(this)">MCR-5064PR</button><button type="button" class="model-chip" data-full="Leran EB-F255E" onclick="selectModel(this)">EB-F255E</button></div>
+            </div>
+            <div class="brand-group" data-brand="liberty">
+                <div class="brand-group-title">Liberty</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Liberty MP-900" onclick="selectModel(this)">MP-900</button></div>
+            </div>
+            <div class="brand-group" data-brand="lumme">
+                <div class="brand-group-title">Lumme</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Lumme LU-1430" onclick="selectModel(this)">LU-1430</button><button type="button" class="model-chip" data-full="Lumme LU-1431" onclick="selectModel(this)">LU-1431</button><button type="button" class="model-chip" data-full="Lumme LU-1436" onclick="selectModel(this)">LU-1436</button><button type="button" class="model-chip" data-full="Lumme LU-1444" onclick="selectModel(this)">LU-1444</button><button type="button" class="model-chip" data-full="Lumme LU-1445" onclick="selectModel(this)">LU-1445</button><button type="button" class="model-chip" data-full="Lumme LU-1445 SMART" onclick="selectModel(this)">LU-1445 SMART</button><button type="button" class="model-chip" data-full="Lumme LU-1446" onclick="selectModel(this)">LU-1446</button><button type="button" class="model-chip" data-full="Lumme LU-1446 CHEF PRO" onclick="selectModel(this)">LU-1446 CHEF PRO</button><button type="button" class="model-chip" data-full="Lumme LU-1447" onclick="selectModel(this)">LU-1447</button><button type="button" class="model-chip" data-full="Lumme LU-1448" onclick="selectModel(this)">LU-1448</button><button type="button" class="model-chip" data-full="Lumme LU-1450" onclick="selectModel(this)">LU-1450</button><button type="button" class="model-chip" data-full="Lumme RPC-101" onclick="selectModel(this)">RPC-101</button></div>
+            </div>
+            <div class="brand-group" data-brand="magnit">
+                <div class="brand-group-title">Magnit</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Magnit RCM-1010" onclick="selectModel(this)">RCM-1010</button><button type="button" class="model-chip" data-full="Magnit RCM-1112" onclick="selectModel(this)">RCM-1112</button><button type="button" class="model-chip" data-full="Magnit RPC-200" onclick="selectModel(this)">RPC-200</button></div>
+            </div>
+            <div class="brand-group" data-brand="marta">
+                <div class="brand-group-title">Marta</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Marta MT-1930" onclick="selectModel(this)">MT-1930</button><button type="button" class="model-chip" data-full="Marta MT-1931" onclick="selectModel(this)">MT-1931</button><button type="button" class="model-chip" data-full="Marta MT-1932" onclick="selectModel(this)">MT-1932</button><button type="button" class="model-chip" data-full="Marta MT-1933" onclick="selectModel(this)">MT-1933</button><button type="button" class="model-chip" data-full="Marta MT-1934" onclick="selectModel(this)">MT-1934</button><button type="button" class="model-chip" data-full="Marta MT-1935" onclick="selectModel(this)">MT-1935</button><button type="button" class="model-chip" data-full="Marta MT-1936" onclick="selectModel(this)">MT-1936</button><button type="button" class="model-chip" data-full="Marta MT-1937" onclick="selectModel(this)">MT-1937</button><button type="button" class="model-chip" data-full="Marta MT-1938" onclick="selectModel(this)">MT-1938</button><button type="button" class="model-chip" data-full="Marta MT-1960" onclick="selectModel(this)">MT-1960</button><button type="button" class="model-chip" data-full="Marta MT-1961" onclick="selectModel(this)">MT-1961</button><button type="button" class="model-chip" data-full="Marta MT-1964" onclick="selectModel(this)">MT-1964</button><button type="button" class="model-chip" data-full="Marta MT-1966" onclick="selectModel(this)">MT-1966</button><button type="button" class="model-chip" data-full="Marta MT-1971" onclick="selectModel(this)">MT-1971</button><button type="button" class="model-chip" data-full="Marta MT-1974" onclick="selectModel(this)">MT-1974</button><button type="button" class="model-chip" data-full="Marta MT-1975" onclick="selectModel(this)">MT-1975</button><button type="button" class="model-chip" data-full="Marta MT-1976" onclick="selectModel(this)">MT-1976</button><button type="button" class="model-chip" data-full="Marta MT-1977" onclick="selectModel(this)">MT-1977</button><button type="button" class="model-chip" data-full="Marta MT-1978" onclick="selectModel(this)">MT-1978</button><button type="button" class="model-chip" data-full="Marta MT-1979" onclick="selectModel(this)">MT-1979</button><button type="button" class="model-chip" data-full="Marta MT-1980" onclick="selectModel(this)">MT-1980</button><button type="button" class="model-chip" data-full="Marta MT-1981" onclick="selectModel(this)">MT-1981</button><button type="button" class="model-chip" data-full="Marta MT-1982" onclick="selectModel(this)">MT-1982</button><button type="button" class="model-chip" data-full="Marta MT-1983" onclick="selectModel(this)">MT-1983</button><button type="button" class="model-chip" data-full="Marta MT-1984" onclick="selectModel(this)">MT-1984</button><button type="button" class="model-chip" data-full="Marta MT-1986" onclick="selectModel(this)">MT-1986</button><button type="button" class="model-chip" data-full="Marta MT-1987" onclick="selectModel(this)">MT-1987</button><button type="button" class="model-chip" data-full="Marta MT-1988" onclick="selectModel(this)">MT-1988</button><button type="button" class="model-chip" data-full="Marta MT-1989" onclick="selectModel(this)">MT-1989</button><button type="button" class="model-chip" data-full="Marta MT-4300" onclick="selectModel(this)">MT-4300</button><button type="button" class="model-chip" data-full="Marta MT-4301" onclick="selectModel(this)">MT-4301</button><button type="button" class="model-chip" data-full="Marta MT-4308" onclick="selectModel(this)">MT-4308</button><button type="button" class="model-chip" data-full="Marta MT-4313" onclick="selectModel(this)">MT-4313</button><button type="button" class="model-chip" data-full="Marta MT-4313 CM" onclick="selectModel(this)">MT-4313 CM</button><button type="button" class="model-chip" data-full="Marta MT-4313 NS" onclick="selectModel(this)">MT-4313 NS</button><button type="button" class="model-chip" data-full="Marta MT-4313 CK2" onclick="selectModel(this)">MT-4313 CK2</button><button type="button" class="model-chip" data-full="Marta MT-4314" onclick="selectModel(this)">MT-4314</button><button type="button" class="model-chip" data-full="Marta MT-4314 CM" onclick="selectModel(this)">MT-4314 CM</button><button type="button" class="model-chip" data-full="Marta MT-4314 NS" onclick="selectModel(this)">MT-4314 NS</button><button type="button" class="model-chip" data-full="Marta MT-4314 CK2" onclick="selectModel(this)">MT-4314 CK2</button><button type="button" class="model-chip" data-full="Marta MT-4330" onclick="selectModel(this)">MT-4330</button></div>
+            </div>
+            <div class="brand-group" data-brand="maxwell">
+                <div class="brand-group-title">Maxwell</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Maxwell MW-3801 BN" onclick="selectModel(this)">MW-3801 BN</button><button type="button" class="model-chip" data-full="Maxwell MW-3803 BK" onclick="selectModel(this)">MW-3803 BK</button><button type="button" class="model-chip" data-full="Maxwell MW-3806 ST" onclick="selectModel(this)">MW-3806 ST</button><button type="button" class="model-chip" data-full="Maxwell MW-3809 BK" onclick="selectModel(this)">MW-3809 BK</button><button type="button" class="model-chip" data-full="Maxwell MW-3810 GD" onclick="selectModel(this)">MW-3810 GD</button></div>
+            </div>
+            <div class="brand-group" data-brand="mayer & boch">
+                <div class="brand-group-title">Mayer & Boch</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Mayer & Boch MB-10741" onclick="selectModel(this)">MB-10741</button></div>
+            </div>
+            <div class="brand-group" data-brand="midea">
+                <div class="brand-group-title">Midea</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Midea MPC-1140" onclick="selectModel(this)">MPC-1140</button><button type="button" class="model-chip" data-full="Midea MPC-6001" onclick="selectModel(this)">MPC-6001</button><button type="button" class="model-chip" data-full="Midea MPC-6002" onclick="selectModel(this)">MPC-6002</button><button type="button" class="model-chip" data-full="Midea MPC-6003" onclick="selectModel(this)">MPC-6003</button><button type="button" class="model-chip" data-full="Midea MPC-6004" onclick="selectModel(this)">MPC-6004</button><button type="button" class="model-chip" data-full="Midea MPC-6020" onclick="selectModel(this)">MPC-6020</button><button type="button" class="model-chip" data-full="Midea MPC-6030" onclick="selectModel(this)">MPC-6030</button><button type="button" class="model-chip" data-full="Midea MPC-6031" onclick="selectModel(this)">MPC-6031</button><button type="button" class="model-chip" data-full="Midea MPC-6033" onclick="selectModel(this)">MPC-6033</button><button type="button" class="model-chip" data-full="Midea MB-FD5019" onclick="selectModel(this)">MB-FD5019</button><button type="button" class="model-chip" data-full="Midea MY-12CHS02A" onclick="selectModel(this)">MY-12CHS02A</button><button type="button" class="model-chip" data-full="Midea MY-12PCHS03A" onclick="selectModel(this)">MY-12PCHS03A</button><button type="button" class="model-chip" data-full="Midea MY-12PCS503A" onclick="selectModel(this)">MY-12PCS503A</button><button type="button" class="model-chip" data-full="Midea MY-13CS503A" onclick="selectModel(this)">MY-13CS503A</button><button type="button" class="model-chip" data-full="Midea MY-13LS505E" onclick="selectModel(this)">MY-13LS505E</button><button type="button" class="model-chip" data-full="Midea MY-QC50A8" onclick="selectModel(this)">MY-QC50A8</button><button type="button" class="model-chip" data-full="Midea C50B4XM" onclick="selectModel(this)">C50B4XM</button><button type="button" class="model-chip" data-full="Midea W13PCS503E" onclick="selectModel(this)">W13PCS503E</button><button type="button" class="model-chip" data-full="Midea W13PLS505E" onclick="selectModel(this)">W13PLS505E</button><button type="button" class="model-chip" data-full="Midea WQC50A8" onclick="selectModel(this)">WQC50A8</button><button type="button" class="model-chip" data-full="Midea WQS50B6XM" onclick="selectModel(this)">WQS50B6XM</button></div>
+            </div>
+            <div class="brand-group" data-brand="morozerro">
+                <div class="brand-group-title">Morozerro</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Morozerro MMC-0212" onclick="selectModel(this)">MMC-0212</button></div>
+            </div>
+            <div class="brand-group" data-brand="moulinex">
+                <div class="brand-group-title">Moulinex</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Moulinex MK705" onclick="selectModel(this)">MK705</button><button type="button" class="model-chip" data-full="Moulinex MK706" onclick="selectModel(this)">MK706</button><button type="button" class="model-chip" data-full="Moulinex MK707" onclick="selectModel(this)">MK707</button><button type="button" class="model-chip" data-full="Moulinex MK706A32" onclick="selectModel(this)">MK706A32</button><button type="button" class="model-chip" data-full="Moulinex MK706A32/79A" onclick="selectModel(this)">MK706A32/79A</button><button type="button" class="model-chip" data-full="Moulinex MK706A32/79B" onclick="selectModel(this)">MK706A32/79B</button><button type="button" class="model-chip" data-full="Moulinex MK706A32/79C" onclick="selectModel(this)">MK706A32/79C</button><button type="button" class="model-chip" data-full="Moulinex MK705110" onclick="selectModel(this)">MK705110</button><button type="button" class="model-chip" data-full="Moulinex MK705110/79A" onclick="selectModel(this)">MK705110/79A</button><button type="button" class="model-chip" data-full="Moulinex MK705110/79B" onclick="selectModel(this)">MK705110/79B</button><button type="button" class="model-chip" data-full="Moulinex MK705111" onclick="selectModel(this)">MK705111</button><button type="button" class="model-chip" data-full="Moulinex MK705111/79A" onclick="selectModel(this)">MK705111/79A</button><button type="button" class="model-chip" data-full="Moulinex MK705111/79B" onclick="selectModel(this)">MK705111/79B</button><button type="button" class="model-chip" data-full="Moulinex MK705111/79C" onclick="selectModel(this)">MK705111/79C</button><button type="button" class="model-chip" data-full="Moulinex MK705127" onclick="selectModel(this)">MK705127</button><button type="button" class="model-chip" data-full="Moulinex MK705127/79A" onclick="selectModel(this)">MK705127/79A</button><button type="button" class="model-chip" data-full="Moulinex MK705127/79B" onclick="selectModel(this)">MK705127/79B</button><button type="button" class="model-chip" data-full="Moulinex MK705127/79C" onclick="selectModel(this)">MK705127/79C</button><button type="button" class="model-chip" data-full="Moulinex MK705132" onclick="selectModel(this)">MK705132</button><button type="button" class="model-chip" data-full="Moulinex MK705132/79A" onclick="selectModel(this)">MK705132/79A</button><button type="button" class="model-chip" data-full="Moulinex MK705132/79B" onclick="selectModel(this)">MK705132/79B</button><button type="button" class="model-chip" data-full="Moulinex MK705132/79C" onclick="selectModel(this)">MK705132/79C</button><button type="button" class="model-chip" data-full="Moulinex MK705811" onclick="selectModel(this)">MK705811</button><button type="button" class="model-chip" data-full="Moulinex MK705811/79A" onclick="selectModel(this)">MK705811/79A</button><button type="button" class="model-chip" data-full="Moulinex MK705811/79B" onclick="selectModel(this)">MK705811/79B</button><button type="button" class="model-chip" data-full="Moulinex MK705811/79C" onclick="selectModel(this)">MK705811/79C</button><button type="button" class="model-chip" data-full="Moulinex MK707832" onclick="selectModel(this)">MK707832</button><button type="button" class="model-chip" data-full="Moulinex MK707832/79A" onclick="selectModel(this)">MK707832/79A</button><button type="button" class="model-chip" data-full="Moulinex MK707832/79B" onclick="selectModel(this)">MK707832/79B</button><button type="button" class="model-chip" data-full="Moulinex MK707832/79C" onclick="selectModel(this)">MK707832/79C</button><button type="button" class="model-chip" data-full="Moulinex MK708E10/79A" onclick="selectModel(this)">MK708E10/79A</button><button type="button" class="model-chip" data-full="Moulinex MK708810/79A" onclick="selectModel(this)">MK708810/79A</button><button type="button" class="model-chip" data-full="Moulinex MK708810/79B" onclick="selectModel(this)">MK708810/79B</button><button type="button" class="model-chip" data-full="Moulinex MK708832/79A" onclick="selectModel(this)">MK708832/79A</button><button type="button" class="model-chip" data-full="Moulinex MK708832/79B" onclick="selectModel(this)">MK708832/79B</button><button type="button" class="model-chip" data-full="Moulinex MK106632/79A" onclick="selectModel(this)">MK106632/79A</button><button type="button" class="model-chip" data-full="Moulinex MK105632/79A" onclick="selectModel(this)">MK105632/79A</button><button type="button" class="model-chip" data-full="Moulinex MK302" onclick="selectModel(this)">MK302</button><button type="button" class="model-chip" data-full="Moulinex MK302E" onclick="selectModel(this)">MK302E</button><button type="button" class="model-chip" data-full="Moulinex MK302E30" onclick="selectModel(this)">MK302E30</button><button type="button" class="model-chip" data-full="Moulinex MK302E30/79A" onclick="selectModel(this)">MK302E30/79A</button><button type="button" class="model-chip" data-full="Moulinex MK302E30/89A" onclick="selectModel(this)">MK302E30/89A</button><button type="button" class="model-chip" data-full="Moulinex MK306E" onclick="selectModel(this)">MK306E</button><button type="button" class="model-chip" data-full="Moulinex MK306E30" onclick="selectModel(this)">MK306E30</button><button type="button" class="model-chip" data-full="Moulinex MK306E30/79A" onclick="selectModel(this)">MK306E30/79A</button><button type="button" class="model-chip" data-full="Moulinex MK302121" onclick="selectModel(this)">MK302121</button><button type="button" class="model-chip" data-full="Moulinex MK302121/79A" onclick="selectModel(this)">MK302121/79A</button><button type="button" class="model-chip" data-full="Moulinex CE4000" onclick="selectModel(this)">CE4000</button><button type="button" class="model-chip" data-full="Moulinex CE400000/7D" onclick="selectModel(this)">CE400000/7D</button><button type="button" class="model-chip" data-full="Moulinex CE400030/7D" onclick="selectModel(this)">CE400030/7D</button><button type="button" class="model-chip" data-full="Moulinex CE400031/7D" onclick="selectModel(this)">CE400031/7D</button><button type="button" class="model-chip" data-full="Moulinex CE400031/7DA" onclick="selectModel(this)">CE400031/7DA</button><button type="button" class="model-chip" data-full="Moulinex CE400032" onclick="selectModel(this)">CE400032</button><button type="button" class="model-chip" data-full="Moulinex CE400032/7D" onclick="selectModel(this)">CE400032/7D</button><button type="button" class="model-chip" data-full="Moulinex CE400051/7D" onclick="selectModel(this)">CE400051/7D</button><button type="button" class="model-chip" data-full="Moulinex CE400052/7DA" onclick="selectModel(this)">CE400052/7DA</button><button type="button" class="model-chip" data-full="Moulinex CE400070/7D" onclick="selectModel(this)">CE400070/7D</button><button type="button" class="model-chip" data-full="Moulinex CE400070/7DA" onclick="selectModel(this)">CE400070/7DA</button><button type="button" class="model-chip" data-full="Moulinex CE500E32" onclick="selectModel(this)">CE500E32</button><button type="button" class="model-chip" data-full="Moulinex CE500E32/87A" onclick="selectModel(this)">CE500E32/87A</button><button type="button" class="model-chip" data-full="Moulinex CE501132" onclick="selectModel(this)">CE501132</button><button type="button" class="model-chip" data-full="Moulinex CE501132/87A" onclick="selectModel(this)">CE501132/87A</button><button type="button" class="model-chip" data-full="Moulinex CE502832" onclick="selectModel(this)">CE502832</button><button type="button" class="model-chip" data-full="Moulinex CE502832/87A" onclick="selectModel(this)">CE502832/87A</button><button type="button" class="model-chip" data-full="Moulinex CE503131/87A" onclick="selectModel(this)">CE503131/87A</button><button type="button" class="model-chip" data-full="Moulinex CE503132" onclick="selectModel(this)">CE503132</button><button type="button" class="model-chip" data-full="Moulinex CE503132/87A" onclick="selectModel(this)">CE503132/87A</button><button type="button" class="model-chip" data-full="Moulinex CE430832" onclick="selectModel(this)">CE430832</button><button type="button" class="model-chip" data-full="Moulinex CE430832/87A" onclick="selectModel(this)">CE430832/87A</button><button type="button" class="model-chip" data-full="Moulinex CE430A32/87A" onclick="selectModel(this)">CE430A32/87A</button><button type="button" class="model-chip" data-full="Moulinex CE5A0F32" onclick="selectModel(this)">CE5A0F32</button><button type="button" class="model-chip" data-full="Moulinex CE620" onclick="selectModel(this)">CE620</button><button type="button" class="model-chip" data-full="Moulinex CE620D32" onclick="selectModel(this)">CE620D32</button><button type="button" class="model-chip" data-full="Moulinex EPC04-51" onclick="selectModel(this)">EPC04-51</button><button type="button" class="model-chip" data-full="Moulinex EPC04-52" onclick="selectModel(this)">EPC04-52</button><button type="button" class="model-chip" data-full="Moulinex EPC05-51" onclick="selectModel(this)">EPC05-51</button><button type="button" class="model-chip" data-full="Moulinex EPC04-S1" onclick="selectModel(this)">EPC04-S1</button><button type="button" class="model-chip" data-full="Moulinex EPC04-S2" onclick="selectModel(this)">EPC04-S2</button><button type="button" class="model-chip" data-full="Moulinex EPC05-S1" onclick="selectModel(this)">EPC05-S1</button><button type="button" class="model-chip" data-full="Moulinex EPC05-S2" onclick="selectModel(this)">EPC05-S2</button><button type="button" class="model-chip" data-full="Moulinex SS-993069" onclick="selectModel(this)">SS-993069</button><button type="button" class="model-chip" data-full="Moulinex SS-994575" onclick="selectModel(this)">SS-994575</button><button type="button" class="model-chip" data-full="Moulinex SS-996759" onclick="selectModel(this)">SS-996759</button><button type="button" class="model-chip" data-full="Moulinex SS-992905" onclick="selectModel(this)">SS-992905</button></div>
+            </div>
+            <div class="brand-group" data-brand="multicook">
+                <div class="brand-group-title">Multicook</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Multicook CR-18" onclick="selectModel(this)">CR-18</button></div>
+            </div>
+            <div class="brand-group" data-brand="mystery">
+                <div class="brand-group-title">Mystery</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Mystery MCM-1010" onclick="selectModel(this)">MCM-1010</button><button type="button" class="model-chip" data-full="Mystery MCM-1016" onclick="selectModel(this)">MCM-1016</button><button type="button" class="model-chip" data-full="Mystery MCM-1017" onclick="selectModel(this)">MCM-1017</button><button type="button" class="model-chip" data-full="Mystery MCM-1018" onclick="selectModel(this)">MCM-1018</button></div>
+            </div>
+            <div class="brand-group" data-brand="orion">
+                <div class="brand-group-title">Orion</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Orion OR-OMT01" onclick="selectModel(this)">OR-OMT01</button><button type="button" class="model-chip" data-full="Orion OR-1770" onclick="selectModel(this)">OR-1770</button><button type="button" class="model-chip" data-full="Orion OR-1771" onclick="selectModel(this)">OR-1771</button></div>
+            </div>
+            <div class="brand-group" data-brand="panasonic">
+                <div class="brand-group-title">Panasonic</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Panasonic SR-DC106" onclick="selectModel(this)">SR-DC106</button><button type="button" class="model-chip" data-full="Panasonic SR-DC106-N" onclick="selectModel(this)">SR-DC106-N</button><button type="button" class="model-chip" data-full="Panasonic SR-DE102" onclick="selectModel(this)">SR-DE102</button><button type="button" class="model-chip" data-full="Panasonic SR-DE103" onclick="selectModel(this)">SR-DE103</button><button type="button" class="model-chip" data-full="Panasonic SR-DE106" onclick="selectModel(this)">SR-DE106</button><button type="button" class="model-chip" data-full="Panasonic SR-DE106-F" onclick="selectModel(this)">SR-DE106-F</button><button type="button" class="model-chip" data-full="Panasonic SR-DF101" onclick="selectModel(this)">SR-DF101</button><button type="button" class="model-chip" data-full="Panasonic SR-DG103" onclick="selectModel(this)">SR-DG103</button><button type="button" class="model-chip" data-full="Panasonic SR-MG103" onclick="selectModel(this)">SR-MG103</button><button type="button" class="model-chip" data-full="Panasonic SR-MHS18" onclick="selectModel(this)">SR-MHS18</button><button type="button" class="model-chip" data-full="Panasonic SR-MHS181" onclick="selectModel(this)">SR-MHS181</button><button type="button" class="model-chip" data-full="Panasonic SR-TE10N" onclick="selectModel(this)">SR-TE10N</button><button type="button" class="model-chip" data-full="Panasonic SR-TMA10N" onclick="selectModel(this)">SR-TMA10N</button><button type="button" class="model-chip" data-full="Panasonic SR-TME10" onclick="selectModel(this)">SR-TME10</button><button type="button" class="model-chip" data-full="Panasonic SR-TMH10" onclick="selectModel(this)">SR-TMH10</button><button type="button" class="model-chip" data-full="Panasonic SR-TMH102" onclick="selectModel(this)">SR-TMH102</button><button type="button" class="model-chip" data-full="Panasonic SR-TMH10ATW" onclick="selectModel(this)">SR-TMH10ATW</button><button type="button" class="model-chip" data-full="Panasonic SR-TMH18" onclick="selectModel(this)">SR-TMH18</button><button type="button" class="model-chip" data-full="Panasonic SR-TMH181" onclick="selectModel(this)">SR-TMH181</button><button type="button" class="model-chip" data-full="Panasonic SR-TMJ181" onclick="selectModel(this)">SR-TMJ181</button><button type="button" class="model-chip" data-full="Panasonic SR-TMPN10" onclick="selectModel(this)">SR-TMPN10</button><button type="button" class="model-chip" data-full="Panasonic SR-TMZ550" onclick="selectModel(this)">SR-TMZ550</button><button type="button" class="model-chip" data-full="Panasonic SR-ZS105" onclick="selectModel(this)">SR-ZS105</button></div>
+            </div>
+            <div class="brand-group" data-brand="philips">
+                <div class="brand-group-title">Philips</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Philips HD2012" onclick="selectModel(this)">HD2012</button><button type="button" class="model-chip" data-full="Philips HD2103/49" onclick="selectModel(this)">HD2103/49</button><button type="button" class="model-chip" data-full="Philips HD2103/60" onclick="selectModel(this)">HD2103/60</button><button type="button" class="model-chip" data-full="Philips HD2103/65" onclick="selectModel(this)">HD2103/65</button><button type="button" class="model-chip" data-full="Philips HD2105/46" onclick="selectModel(this)">HD2105/46</button><button type="button" class="model-chip" data-full="Philips HD2105/S0" onclick="selectModel(this)">HD2105/S0</button><button type="button" class="model-chip" data-full="Philips HD2108/56" onclick="selectModel(this)">HD2108/56</button><button type="button" class="model-chip" data-full="Philips HD2132/60" onclick="selectModel(this)">HD2132/60</button><button type="button" class="model-chip" data-full="Philips HD2133/50" onclick="selectModel(this)">HD2133/50</button><button type="button" class="model-chip" data-full="Philips HD2135" onclick="selectModel(this)">HD2135</button><button type="button" class="model-chip" data-full="Philips HD2136/50" onclick="selectModel(this)">HD2136/50</button><button type="button" class="model-chip" data-full="Philips HD2136/65" onclick="selectModel(this)">HD2136/65</button><button type="button" class="model-chip" data-full="Philips HD2137/56" onclick="selectModel(this)">HD2137/56</button><button type="button" class="model-chip" data-full="Philips HD2137/72" onclick="selectModel(this)">HD2137/72</button><button type="button" class="model-chip" data-full="Philips HD2139/60" onclick="selectModel(this)">HD2139/60</button><button type="button" class="model-chip" data-full="Philips HD2139/62" onclick="selectModel(this)">HD2139/62</button><button type="button" class="model-chip" data-full="Philips HD2139/65" onclick="selectModel(this)">HD2139/65</button><button type="button" class="model-chip" data-full="Philips HD2141" onclick="selectModel(this)">HD2141</button><button type="button" class="model-chip" data-full="Philips HD2143" onclick="selectModel(this)">HD2143</button><button type="button" class="model-chip" data-full="Philips HD2151" onclick="selectModel(this)">HD2151</button><button type="button" class="model-chip" data-full="Philips HD2171/50" onclick="selectModel(this)">HD2171/50</button><button type="button" class="model-chip" data-full="Philips HD2172/50" onclick="selectModel(this)">HD2172/50</button><button type="button" class="model-chip" data-full="Philips HD2173/03" onclick="selectModel(this)">HD2173/03</button><button type="button" class="model-chip" data-full="Philips HD2175/50" onclick="selectModel(this)">HD2175/50</button><button type="button" class="model-chip" data-full="Philips HD2176" onclick="selectModel(this)">HD2176</button><button type="button" class="model-chip" data-full="Philips HD2178/03" onclick="selectModel(this)">HD2178/03</button><button type="button" class="model-chip" data-full="Philips HD2178/60" onclick="selectModel(this)">HD2178/60</button><button type="button" class="model-chip" data-full="Philips HD2178/72" onclick="selectModel(this)">HD2178/72</button><button type="button" class="model-chip" data-full="Philips HD2179/50" onclick="selectModel(this)">HD2179/50</button><button type="button" class="model-chip" data-full="Philips HD3024/00" onclick="selectModel(this)">HD3024/00</button><button type="button" class="model-chip" data-full="Philips HD3024/40" onclick="selectModel(this)">HD3024/40</button><button type="button" class="model-chip" data-full="Philips HD3027/03" onclick="selectModel(this)">HD3027/03</button><button type="button" class="model-chip" data-full="Philips HD3030" onclick="selectModel(this)">HD3030</button><button type="button" class="model-chip" data-full="Philips HD3031" onclick="selectModel(this)">HD3031</button><button type="button" class="model-chip" data-full="Philips HD3031/35" onclick="selectModel(this)">HD3031/35</button><button type="button" class="model-chip" data-full="Philips HD3032" onclick="selectModel(this)">HD3032</button><button type="button" class="model-chip" data-full="Philips HD3033/00" onclick="selectModel(this)">HD3033/00</button><button type="button" class="model-chip" data-full="Philips HD3036/03" onclick="selectModel(this)">HD3036/03</button><button type="button" class="model-chip" data-full="Philips HD3037/03" onclick="selectModel(this)">HD3037/03</button><button type="button" class="model-chip" data-full="Philips HD3037/70" onclick="selectModel(this)">HD3037/70</button><button type="button" class="model-chip" data-full="Philips HD3038/03" onclick="selectModel(this)">HD3038/03</button><button type="button" class="model-chip" data-full="Philips HD3038/35" onclick="selectModel(this)">HD3038/35</button><button type="button" class="model-chip" data-full="Philips HD3038/62" onclick="selectModel(this)">HD3038/62</button><button type="button" class="model-chip" data-full="Philips HD3039/00" onclick="selectModel(this)">HD3039/00</button><button type="button" class="model-chip" data-full="Philips HD3039/40" onclick="selectModel(this)">HD3039/40</button><button type="button" class="model-chip" data-full="Philips HD3051" onclick="selectModel(this)">HD3051</button><button type="button" class="model-chip" data-full="Philips HD3057" onclick="selectModel(this)">HD3057</button><button type="button" class="model-chip" data-full="Philips HD3058/03" onclick="selectModel(this)">HD3058/03</button><button type="button" class="model-chip" data-full="Philips HD3060" onclick="selectModel(this)">HD3060</button><button type="button" class="model-chip" data-full="Philips HD3061" onclick="selectModel(this)">HD3061</button><button type="button" class="model-chip" data-full="Philips HD3062" onclick="selectModel(this)">HD3062</button><button type="button" class="model-chip" data-full="Philips HD3065/03" onclick="selectModel(this)">HD3065/03</button><button type="button" class="model-chip" data-full="Philips HD3065/05" onclick="selectModel(this)">HD3065/05</button><button type="button" class="model-chip" data-full="Philips HD3066" onclick="selectModel(this)">HD3066</button><button type="button" class="model-chip" data-full="Philips HD3066/05" onclick="selectModel(this)">HD3066/05</button><button type="button" class="model-chip" data-full="Philips HD3067/03" onclick="selectModel(this)">HD3067/03</button><button type="button" class="model-chip" data-full="Philips HD3067/77" onclick="selectModel(this)">HD3067/77</button><button type="button" class="model-chip" data-full="Philips HD3068" onclick="selectModel(this)">HD3068</button><button type="button" class="model-chip" data-full="Philips HD3070" onclick="selectModel(this)">HD3070</button><button type="button" class="model-chip" data-full="Philips HD3071" onclick="selectModel(this)">HD3071</button><button type="button" class="model-chip" data-full="Philips HD3075/03" onclick="selectModel(this)">HD3075/03</button><button type="button" class="model-chip" data-full="Philips HD3077/03" onclick="selectModel(this)">HD3077/03</button><button type="button" class="model-chip" data-full="Philips HD3077/40" onclick="selectModel(this)">HD3077/40</button><button type="button" class="model-chip" data-full="Philips HD3077/62" onclick="selectModel(this)">HD3077/62</button><button type="button" class="model-chip" data-full="Philips HD3095" onclick="selectModel(this)">HD3095</button><button type="button" class="model-chip" data-full="Philips HD3130/60" onclick="selectModel(this)">HD3130/60</button><button type="button" class="model-chip" data-full="Philips HD3130/65" onclick="selectModel(this)">HD3130/65</button><button type="button" class="model-chip" data-full="Philips HD3133/00" onclick="selectModel(this)">HD3133/00</button><button type="button" class="model-chip" data-full="Philips HD3134/00" onclick="selectModel(this)">HD3134/00</button><button type="button" class="model-chip" data-full="Philips HD3136/03" onclick="selectModel(this)">HD3136/03</button><button type="button" class="model-chip" data-full="Philips HD3137/03" onclick="selectModel(this)">HD3137/03</button><button type="button" class="model-chip" data-full="Philips HD3139/70" onclick="selectModel(this)">HD3139/70</button><button type="button" class="model-chip" data-full="Philips HD3151" onclick="selectModel(this)">HD3151</button><button type="button" class="model-chip" data-full="Philips HD3157" onclick="selectModel(this)">HD3157</button><button type="button" class="model-chip" data-full="Philips HD3158/03" onclick="selectModel(this)">HD3158/03</button><button type="button" class="model-chip" data-full="Philips HD3160" onclick="selectModel(this)">HD3160</button><button type="button" class="model-chip" data-full="Philips HD3161" onclick="selectModel(this)">HD3161</button><button type="button" class="model-chip" data-full="Philips HD3165/03" onclick="selectModel(this)">HD3165/03</button><button type="button" class="model-chip" data-full="Philips HD3165/21" onclick="selectModel(this)">HD3165/21</button><button type="button" class="model-chip" data-full="Philips HD3166" onclick="selectModel(this)">HD3166</button><button type="button" class="model-chip" data-full="Philips HD3167/03" onclick="selectModel(this)">HD3167/03</button><button type="button" class="model-chip" data-full="Philips HD3167/77" onclick="selectModel(this)">HD3167/77</button><button type="button" class="model-chip" data-full="Philips HD3195" onclick="selectModel(this)">HD3195</button><button type="button" class="model-chip" data-full="Philips HD3197/03" onclick="selectModel(this)">HD3197/03</button><button type="button" class="model-chip" data-full="Philips HD3736/03" onclick="selectModel(this)">HD3736/03</button><button type="button" class="model-chip" data-full="Philips HD3737/03" onclick="selectModel(this)">HD3737/03</button><button type="button" class="model-chip" data-full="Philips HD3737/70" onclick="selectModel(this)">HD3737/70</button><button type="button" class="model-chip" data-full="Philips HD3756" onclick="selectModel(this)">HD3756</button><button type="button" class="model-chip" data-full="Philips HD3756/03" onclick="selectModel(this)">HD3756/03</button><button type="button" class="model-chip" data-full="Philips HD4731/03" onclick="selectModel(this)">HD4731/03</button><button type="button" class="model-chip" data-full="Philips HD4734/03" onclick="selectModel(this)">HD4734/03</button><button type="button" class="model-chip" data-full="Philips HD4737/03" onclick="selectModel(this)">HD4737/03</button><button type="button" class="model-chip" data-full="Philips HD4749/03" onclick="selectModel(this)">HD4749/03</button><button type="button" class="model-chip" data-full="Philips HD4750" onclick="selectModel(this)">HD4750</button><button type="button" class="model-chip" data-full="Philips HD4751" onclick="selectModel(this)">HD4751</button><button type="button" class="model-chip" data-full="Philips HD4754" onclick="selectModel(this)">HD4754</button><button type="button" class="model-chip" data-full="Philips HD4755" onclick="selectModel(this)">HD4755</button><button type="button" class="model-chip" data-full="Philips HD4768" onclick="selectModel(this)">HD4768</button><button type="button" class="model-chip" data-full="Philips HD4777" onclick="selectModel(this)">HD4777</button></div>
+            </div>
+            <div class="brand-group" data-brand="polaris">
+                <div class="brand-group-title">Polaris</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Polaris EVO 0225" onclick="selectModel(this)">EVO 0225</button><button type="button" class="model-chip" data-full="Polaris PMC 0308AD" onclick="selectModel(this)">PMC 0308AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0310AD" onclick="selectModel(this)">PMC 0310AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0347AD" onclick="selectModel(this)">PMC 0347AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0349AD" onclick="selectModel(this)">PMC 0349AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0350AD" onclick="selectModel(this)">PMC 0350AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0351AD" onclick="selectModel(this)">PMC 0351AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0360D" onclick="selectModel(this)">PMC 0360D</button><button type="button" class="model-chip" data-full="Polaris PMC 0364AD" onclick="selectModel(this)">PMC 0364AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0365AD" onclick="selectModel(this)">PMC 0365AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0506AD" onclick="selectModel(this)">PMC 0506AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0507D Kitchen" onclick="selectModel(this)">PMC 0507D Kitchen</button><button type="button" class="model-chip" data-full="Polaris PMC 0508D" onclick="selectModel(this)">PMC 0508D</button><button type="button" class="model-chip" data-full="Polaris PMC 0508D Floris" onclick="selectModel(this)">PMC 0508D Floris</button><button type="button" class="model-chip" data-full="Polaris PMC 0509AD" onclick="selectModel(this)">PMC 0509AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0510AD" onclick="selectModel(this)">PMC 0510AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0512AD" onclick="selectModel(this)">PMC 0512AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0513ADG" onclick="selectModel(this)">PMC 0513ADG</button><button type="button" class="model-chip" data-full="Polaris PMC 0516ADG" onclick="selectModel(this)">PMC 0516ADG</button><button type="button" class="model-chip" data-full="Polaris PMC 0517AD" onclick="selectModel(this)">PMC 0517AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0517 Expert" onclick="selectModel(this)">PMC 0517 Expert</button><button type="button" class="model-chip" data-full="Polaris PMC 0521IQ Horne" onclick="selectModel(this)">PMC 0521IQ Horne</button><button type="button" class="model-chip" data-full="Polaris PMC 0524 Wi-Fi IQ Home" onclick="selectModel(this)">PMC 0524 Wi-Fi IQ Home</button><button type="button" class="model-chip" data-full="Polaris PMC 0525D" onclick="selectModel(this)">PMC 0525D</button><button type="button" class="model-chip" data-full="Polaris PMC 0527D" onclick="selectModel(this)">PMC 0527D</button><button type="button" class="model-chip" data-full="Polaris PMC 0528AD" onclick="selectModel(this)">PMC 0528AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0529ADS" onclick="selectModel(this)">PMC 0529ADS</button><button type="button" class="model-chip" data-full="Polaris PMC 0533ADG" onclick="selectModel(this)">PMC 0533ADG</button><button type="button" class="model-chip" data-full="Polaris PMC 0535D" onclick="selectModel(this)">PMC 0535D</button><button type="button" class="model-chip" data-full="Polaris PMC 0541D" onclick="selectModel(this)">PMC 0541D</button><button type="button" class="model-chip" data-full="Polaris PMC 0542AD" onclick="selectModel(this)">PMC 0542AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0548AD" onclick="selectModel(this)">PMC 0548AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0550AD" onclick="selectModel(this)">PMC 0550AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0552D" onclick="selectModel(this)">PMC 0552D</button><button type="button" class="model-chip" data-full="Polaris PMC 0553AD" onclick="selectModel(this)">PMC 0553AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0556D" onclick="selectModel(this)">PMC 0556D</button><button type="button" class="model-chip" data-full="Polaris PMC 0558AD" onclick="selectModel(this)">PMC 0558AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0559D" onclick="selectModel(this)">PMC 0559D</button><button type="button" class="model-chip" data-full="Polaris PMC 0563AD" onclick="selectModel(this)">PMC 0563AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0566D" onclick="selectModel(this)">PMC 0566D</button><button type="button" class="model-chip" data-full="Polaris PMC 0567AD" onclick="selectModel(this)">PMC 0567AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0567AD Golden Rush" onclick="selectModel(this)">PMC 0567AD Golden Rush</button><button type="button" class="model-chip" data-full="Polaris PMC 0570AD" onclick="selectModel(this)">PMC 0570AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0571AD" onclick="selectModel(this)">PMC 0571AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0574AD" onclick="selectModel(this)">PMC 0574AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0575AD" onclick="selectModel(this)">PMC 0575AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0576ADS" onclick="selectModel(this)">PMC 0576ADS</button><button type="button" class="model-chip" data-full="Polaris PMC 0578AD" onclick="selectModel(this)">PMC 0578AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0580AD" onclick="selectModel(this)">PMC 0580AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0583AD" onclick="selectModel(this)">PMC 0583AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0586AD" onclick="selectModel(this)">PMC 0586AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0593AD" onclick="selectModel(this)">PMC 0593AD</button><button type="button" class="model-chip" data-full="Polaris PMC 0593AD Brilliant Collection" onclick="selectModel(this)">PMC 0593AD Brilliant Collection</button><button type="button" class="model-chip" data-full="Polaris PMC 5020 Wi-Fi IQ Home" onclick="selectModel(this)">PMC 5020 Wi-Fi IQ Home</button><button type="button" class="model-chip" data-full="Polaris PPC 0105AD" onclick="selectModel(this)">PPC 0105AD</button><button type="button" class="model-chip" data-full="Polaris PPC 0205AD" onclick="selectModel(this)">PPC 0205AD</button><button type="button" class="model-chip" data-full="Polaris PPC 0305AD" onclick="selectModel(this)">PPC 0305AD</button><button type="button" class="model-chip" data-full="Polaris PPC 0505AD" onclick="selectModel(this)">PPC 0505AD</button><button type="button" class="model-chip" data-full="Polaris PPC 1005AD" onclick="selectModel(this)">PPC 1005AD</button><button type="button" class="model-chip" data-full="Polaris PPC 1105AD" onclick="selectModel(this)">PPC 1105AD</button></div>
+            </div>
+            <div class="brand-group" data-brand="pullman">
+                <div class="brand-group-title">Pullman</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Pullman PL-1015" onclick="selectModel(this)">PL-1015</button></div>
+            </div>
+            <div class="brand-group" data-brand="recke">
+                <div class="brand-group-title">Recke</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Recke PC-X10" onclick="selectModel(this)">PC-X10</button></div>
+            </div>
+            <div class="brand-group" data-brand="redber">
+                <div class="brand-group-title">Redber</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Redber MC-M400" onclick="selectModel(this)">MC-M400</button><button type="button" class="model-chip" data-full="Redber MC-M401" onclick="selectModel(this)">MC-M401</button><button type="button" class="model-chip" data-full="Redber MC-D411" onclick="selectModel(this)">MC-D411</button><button type="button" class="model-chip" data-full="Redber MC-M600" onclick="selectModel(this)">MC-M600</button><button type="button" class="model-chip" data-full="Redber MC-D611" onclick="selectModel(this)">MC-D611</button><button type="button" class="model-chip" data-full="Redber MC-D612" onclick="selectModel(this)">MC-D612</button><button type="button" class="model-chip" data-full="Redber MC-D1502" onclick="selectModel(this)">MC-D1502</button></div>
+            </div>
+            <div class="brand-group" data-brand="redmond">
+                <div class="brand-group-title">Redmond</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Redmond RMC-02" onclick="selectModel(this)">RMC-02</button><button type="button" class="model-chip" data-full="Redmond RMC-28" onclick="selectModel(this)">RMC-28</button><button type="button" class="model-chip" data-full="Redmond RMC-210" onclick="selectModel(this)">RMC-210</button><button type="button" class="model-chip" data-full="Redmond RMC-281" onclick="selectModel(this)">RMC-281</button><button type="button" class="model-chip" data-full="Redmond RMC-395" onclick="selectModel(this)">RMC-395</button><button type="button" class="model-chip" data-full="Redmond RMC-397" onclick="selectModel(this)">RMC-397</button><button type="button" class="model-chip" data-full="Redmond RMC-CBF390S" onclick="selectModel(this)">RMC-CBF390S</button><button type="button" class="model-chip" data-full="Redmond RMC-M10" onclick="selectModel(this)">RMC-M10</button><button type="button" class="model-chip" data-full="Redmond RMC-M11" onclick="selectModel(this)">RMC-M11</button><button type="button" class="model-chip" data-full="Redmond RMC-M12" onclick="selectModel(this)">RMC-M12</button><button type="button" class="model-chip" data-full="Redmond RMC-M13" onclick="selectModel(this)">RMC-M13</button><button type="button" class="model-chip" data-full="Redmond RMC-M20" onclick="selectModel(this)">RMC-M20</button><button type="button" class="model-chip" data-full="Redmond RMC-M21" onclick="selectModel(this)">RMC-M21</button><button type="button" class="model-chip" data-full="Redmond RMC-M22" onclick="selectModel(this)">RMC-M22</button><button type="button" class="model-chip" data-full="Redmond RMC-M23" onclick="selectModel(this)">RMC-M23</button><button type="button" class="model-chip" data-full="Redmond RMC-M25" onclick="selectModel(this)">RMC-M25</button><button type="button" class="model-chip" data-full="Redmond RMC-M26" onclick="selectModel(this)">RMC-M26</button><button type="button" class="model-chip" data-full="Redmond RMC-M28" onclick="selectModel(this)">RMC-M28</button><button type="button" class="model-chip" data-full="Redmond RMC-M29" onclick="selectModel(this)">RMC-M29</button><button type="button" class="model-chip" data-full="Redmond RMC-M31" onclick="selectModel(this)">RMC-M31</button><button type="button" class="model-chip" data-full="Redmond RMC-M36" onclick="selectModel(this)">RMC-M36</button><button type="button" class="model-chip" data-full="Redmond RMC-M38" onclick="selectModel(this)">RMC-M38</button><button type="button" class="model-chip" data-full="Redmond RMC-M40S" onclick="selectModel(this)">RMC-M40S</button><button type="button" class="model-chip" data-full="Redmond RMC-M42S" onclick="selectModel(this)">RMC-M42S</button><button type="button" class="model-chip" data-full="Redmond RMC-M60" onclick="selectModel(this)">RMC-M60</button><button type="button" class="model-chip" data-full="Redmond RMC-M70" onclick="selectModel(this)">RMC-M70</button><button type="button" class="model-chip" data-full="Redmond RMC-M90" onclick="selectModel(this)">RMC-M90</button><button type="button" class="model-chip" data-full="Redmond RMC-M92S" onclick="selectModel(this)">RMC-M92S</button><button type="button" class="model-chip" data-full="Redmond RMC-M95" onclick="selectModel(this)">RMC-M95</button><button type="button" class="model-chip" data-full="Redmond RMC-M110" onclick="selectModel(this)">RMC-M110</button><button type="button" class="model-chip" data-full="Redmond RMC-M150" onclick="selectModel(this)">RMC-M150</button><button type="button" class="model-chip" data-full="Redmond RMC-M170" onclick="selectModel(this)">RMC-M170</button><button type="button" class="model-chip" data-full="Redmond RMC-M210" onclick="selectModel(this)">RMC-M210</button><button type="button" class="model-chip" data-full="Redmond RMC-M211" onclick="selectModel(this)">RMC-M211</button><button type="button" class="model-chip" data-full="Redmond RMC-M222S" onclick="selectModel(this)">RMC-M222S</button><button type="button" class="model-chip" data-full="Redmond RMC-M223S" onclick="selectModel(this)">RMC-M223S</button><button type="button" class="model-chip" data-full="Redmond RMC-M224S" onclick="selectModel(this)">RMC-M224S</button><button type="button" class="model-chip" data-full="Redmond RMC-M225S" onclick="selectModel(this)">RMC-M225S</button><button type="button" class="model-chip" data-full="Redmond RMC-M226S" onclick="selectModel(this)">RMC-M226S</button><button type="button" class="model-chip" data-full="Redmond RMC-M227S" onclick="selectModel(this)">RMC-M227S</button><button type="button" class="model-chip" data-full="Redmond RMC-M250" onclick="selectModel(this)">RMC-M250</button><button type="button" class="model-chip" data-full="Redmond RMC-M251" onclick="selectModel(this)">RMC-M251</button><button type="button" class="model-chip" data-full="Redmond RMC-M252" onclick="selectModel(this)">RMC-M252</button><button type="button" class="model-chip" data-full="Redmond RMC-M253" onclick="selectModel(this)">RMC-M253</button><button type="button" class="model-chip" data-full="Redmond RMC-M800S" onclick="selectModel(this)">RMC-M800S</button><button type="button" class="model-chip" data-full="Redmond RMC-M903S" onclick="selectModel(this)">RMC-M903S</button><button type="button" class="model-chip" data-full="Redmond RMC-M4500" onclick="selectModel(this)">RMC-M4500</button><button type="button" class="model-chip" data-full="Redmond RMC-M4501" onclick="selectModel(this)">RMC-M4501</button><button type="button" class="model-chip" data-full="Redmond RMC-M4502" onclick="selectModel(this)">RMC-M4502</button><button type="button" class="model-chip" data-full="Redmond RMC-M4503" onclick="selectModel(this)">RMC-M4503</button><button type="button" class="model-chip" data-full="Redmond RMC-M4504" onclick="selectModel(this)">RMC-M4504</button><button type="button" class="model-chip" data-full="Redmond RMC-M4505" onclick="selectModel(this)">RMC-M4505</button><button type="button" class="model-chip" data-full="Redmond RMC-M4510" onclick="selectModel(this)">RMC-M4510</button><button type="button" class="model-chip" data-full="Redmond RMC-M4511" onclick="selectModel(this)">RMC-M4511</button><button type="button" class="model-chip" data-full="Redmond RMC-M4512" onclick="selectModel(this)">RMC-M4512</button><button type="button" class="model-chip" data-full="Redmond RMC-M4513" onclick="selectModel(this)">RMC-M4513</button><button type="button" class="model-chip" data-full="Redmond RMC-M4515" onclick="selectModel(this)">RMC-M4515</button><button type="button" class="model-chip" data-full="Redmond RMC-M4516" onclick="selectModel(this)">RMC-M4516</button><button type="button" class="model-chip" data-full="Redmond RMC-M4524" onclick="selectModel(this)">RMC-M4524</button><button type="button" class="model-chip" data-full="Redmond RMC-M4525" onclick="selectModel(this)">RMC-M4525</button><button type="button" class="model-chip" data-full="Redmond RMC-M4535" onclick="selectModel(this)">RMC-M4535</button><button type="button" class="model-chip" data-full="Redmond RMC-M45011" onclick="selectModel(this)">RMC-M45011</button><button type="button" class="model-chip" data-full="Redmond RMC-M45021" onclick="selectModel(this)">RMC-M45021</button><button type="button" class="model-chip" data-full="Redmond RMC-M45031" onclick="selectModel(this)">RMC-M45031</button><button type="button" class="model-chip" data-full="Redmond RMC-FM91" onclick="selectModel(this)">RMC-FM91</button><button type="button" class="model-chip" data-full="Redmond RMC-FM230" onclick="selectModel(this)">RMC-FM230</button><button type="button" class="model-chip" data-full="Redmond RMC-FM4502" onclick="selectModel(this)">RMC-FM4502</button><button type="button" class="model-chip" data-full="Redmond RMC-FM4520" onclick="selectModel(this)">RMC-FM4520</button><button type="button" class="model-chip" data-full="Redmond RMC-FM4521" onclick="selectModel(this)">RMC-FM4521</button><button type="button" class="model-chip" data-full="Redmond RMK-232" onclick="selectModel(this)">RMK-232</button><button type="button" class="model-chip" data-full="Redmond RMK-M231" onclick="selectModel(this)">RMK-M231</button><button type="button" class="model-chip" data-full="Redmond RMK-M451" onclick="selectModel(this)">RMK-M451</button><button type="button" class="model-chip" data-full="Redmond RMK-M452" onclick="selectModel(this)">RMK-M452</button><button type="button" class="model-chip" data-full="Redmond RMK-M4523" onclick="selectModel(this)">RMK-M4523</button><button type="button" class="model-chip" data-full="Redmond RMK-M911" onclick="selectModel(this)">RMK-M911</button><button type="button" class="model-chip" data-full="Redmond RMK-CB391S" onclick="selectModel(this)">RMK-CB391S</button><button type="button" class="model-chip" data-full="Redmond RMC-PM180" onclick="selectModel(this)">RMC-PM180</button><button type="button" class="model-chip" data-full="Redmond RMC-PM190" onclick="selectModel(this)">RMC-PM190</button><button type="button" class="model-chip" data-full="Redmond RMC-PM330" onclick="selectModel(this)">RMC-PM330</button><button type="button" class="model-chip" data-full="Redmond RMC-PM380" onclick="selectModel(this)">RMC-PM380</button><button type="button" class="model-chip" data-full="Redmond RMC-PM381" onclick="selectModel(this)">RMC-PM381</button><button type="button" class="model-chip" data-full="Redmond RMC-PM388" onclick="selectModel(this)">RMC-PM388</button><button type="button" class="model-chip" data-full="Redmond RMC-PM400" onclick="selectModel(this)">RMC-PM400</button><button type="button" class="model-chip" data-full="Redmond RMC-PM401" onclick="selectModel(this)">RMC-PM401</button><button type="button" class="model-chip" data-full="Redmond RMC-PM450" onclick="selectModel(this)">RMC-PM450</button><button type="button" class="model-chip" data-full="Redmond RMC-PM503" onclick="selectModel(this)">RMC-PM503</button><button type="button" class="model-chip" data-full="Redmond RMC-PM504" onclick="selectModel(this)">RMC-PM504</button><button type="button" class="model-chip" data-full="Redmond RMC-PM505" onclick="selectModel(this)">RMC-PM505</button><button type="button" class="model-chip" data-full="Redmond RMC-PM507" onclick="selectModel(this)">RMC-PM507</button><button type="button" class="model-chip" data-full="Redmond RMC-PM4506" onclick="selectModel(this)">RMC-PM4506</button><button type="button" class="model-chip" data-full="Redmond RMC-PM4507" onclick="selectModel(this)">RMC-PM4507</button><button type="button" class="model-chip" data-full="Redmond RMC-P350" onclick="selectModel(this)">RMC-P350</button><button type="button" class="model-chip" data-full="Redmond Fast Chef MP110" onclick="selectModel(this)">Fast Chef MP110</button><button type="button" class="model-chip" data-full="Redmond MP114" onclick="selectModel(this)">MP114</button></div>
+            </div>
+            <div class="brand-group" data-brand="river">
+                <div class="brand-group-title">River</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="River MPC013" onclick="selectModel(this)">MPC013</button></div>
+            </div>
+            <div class="brand-group" data-brand="rolsen">
+                <div class="brand-group-title">Rolsen</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Rolsen RMC-5077" onclick="selectModel(this)">RMC-5077</button></div>
+            </div>
+            <div class="brand-group" data-brand="rommelsbacher">
+                <div class="brand-group-title">Rommelsbacher</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Rommelsbacher MD1000" onclick="selectModel(this)">MD1000</button></div>
+            </div>
+            <div class="brand-group" data-brand="sakura">
+                <div class="brand-group-title">Sakura</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Sakura SA-7750L" onclick="selectModel(this)">SA-7750L</button><button type="button" class="model-chip" data-full="Sakura SA-7750SL" onclick="selectModel(this)">SA-7750SL</button><button type="button" class="model-chip" data-full="Sakura SA-7751" onclick="selectModel(this)">SA-7751</button><button type="button" class="model-chip" data-full="Sakura SA-7753" onclick="selectModel(this)">SA-7753</button><button type="button" class="model-chip" data-full="Sakura SA-7753B" onclick="selectModel(this)">SA-7753B</button><button type="button" class="model-chip" data-full="Sakura SA-7753R" onclick="selectModel(this)">SA-7753R</button><button type="button" class="model-chip" data-full="Sakura SA-7753W" onclick="selectModel(this)">SA-7753W</button><button type="button" class="model-chip" data-full="Sakura SA-7754" onclick="selectModel(this)">SA-7754</button><button type="button" class="model-chip" data-full="Sakura SA-7754R" onclick="selectModel(this)">SA-7754R</button><button type="button" class="model-chip" data-full="Sakura SA-7754S" onclick="selectModel(this)">SA-7754S</button><button type="button" class="model-chip" data-full="Sakura SA-7755" onclick="selectModel(this)">SA-7755</button><button type="button" class="model-chip" data-full="Sakura SA-7756G" onclick="selectModel(this)">SA-7756G</button><button type="button" class="model-chip" data-full="Sakura SA-7757G" onclick="selectModel(this)">SA-7757G</button><button type="button" class="model-chip" data-full="Sakura SA-7758M" onclick="selectModel(this)">SA-7758M</button><button type="button" class="model-chip" data-full="Sakura SA-7758R" onclick="selectModel(this)">SA-7758R</button><button type="button" class="model-chip" data-full="Sakura SA-7758B" onclick="selectModel(this)">SA-7758B</button><button type="button" class="model-chip" data-full="Sakura SA-7758A" onclick="selectModel(this)">SA-7758A</button><button type="button" class="model-chip" data-full="Sakura SA-7760" onclick="selectModel(this)">SA-7760</button><button type="button" class="model-chip" data-full="Sakura SA-7760B" onclick="selectModel(this)">SA-7760B</button><button type="button" class="model-chip" data-full="Sakura SA-7760R" onclick="selectModel(this)">SA-7760R</button><button type="button" class="model-chip" data-full="Sakura SA-7760S" onclick="selectModel(this)">SA-7760S</button><button type="button" class="model-chip" data-full="Sakura SA-7761B" onclick="selectModel(this)">SA-7761B</button><button type="button" class="model-chip" data-full="Sakura SA-7761R" onclick="selectModel(this)">SA-7761R</button><button type="button" class="model-chip" data-full="Sakura SA-7761S" onclick="selectModel(this)">SA-7761S</button><button type="button" class="model-chip" data-full="Sakura SA-7767BK" onclick="selectModel(this)">SA-7767BK</button></div>
+            </div>
+            <div class="brand-group" data-brand="saturn">
+                <div class="brand-group-title">Saturn</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Saturn ST-MC9181" onclick="selectModel(this)">ST-MC9181</button></div>
+            </div>
+            <div class="brand-group" data-brand="scarlett">
+                <div class="brand-group-title">Scarlett</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Scarlett SC-410" onclick="selectModel(this)">SC-410</button><button type="button" class="model-chip" data-full="Scarlett SC-411" onclick="selectModel(this)">SC-411</button><button type="button" class="model-chip" data-full="Scarlett SC-MC410S12" onclick="selectModel(this)">SC-MC410S12</button><button type="button" class="model-chip" data-full="Scarlett SC-MC410S22" onclick="selectModel(this)">SC-MC410S22</button><button type="button" class="model-chip" data-full="Scarlett SL-1529" onclick="selectModel(this)">SL-1529</button><button type="button" class="model-chip" data-full="Scarlett SL-MC411P01" onclick="selectModel(this)">SL-MC411P01</button></div>
+            </div>
+            <div class="brand-group" data-brand="shivaki">
+                <div class="brand-group-title">Shivaki</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Shivaki SMC-6351" onclick="selectModel(this)">SMC-6351</button><button type="button" class="model-chip" data-full="Shivaki SMC-8354" onclick="selectModel(this)">SMC-8354</button></div>
+            </div>
+            <div class="brand-group" data-brand="sinbo">
+                <div class="brand-group-title">Sinbo</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Sinbo SCO-5024" onclick="selectModel(this)">SCO-5024</button></div>
+            </div>
+            <div class="brand-group" data-brand="stadler form">
+                <div class="brand-group-title">Stadler Form</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Stadler Form SFC.919" onclick="selectModel(this)">SFC.919</button></div>
+            </div>
+            <div class="brand-group" data-brand="steba">
+                <div class="brand-group-title">Steba</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Steba DD2 XL" onclick="selectModel(this)">DD2 XL</button></div>
+            </div>
+            <div class="brand-group" data-brand="supra">
+                <div class="brand-group-title">Supra</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Supra MCS-3510" onclick="selectModel(this)">MCS-3510</button><button type="button" class="model-chip" data-full="Supra MCS-4501" onclick="selectModel(this)">MCS-4501</button><button type="button" class="model-chip" data-full="Supra MCS-4511" onclick="selectModel(this)">MCS-4511</button><button type="button" class="model-chip" data-full="Supra MCS-4531" onclick="selectModel(this)">MCS-4531</button><button type="button" class="model-chip" data-full="Supra MCS-5115" onclick="selectModel(this)">MCS-5115</button><button type="button" class="model-chip" data-full="Supra MCS-5182" onclick="selectModel(this)">MCS-5182</button><button type="button" class="model-chip" data-full="Supra MCS-5202G" onclick="selectModel(this)">MCS-5202G</button></div>
+            </div>
+            <div class="brand-group" data-brand="tefal">
+                <div class="brand-group-title">Tefal</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Tefal RK705" onclick="selectModel(this)">RK705</button><button type="button" class="model-chip" data-full="Tefal RK705138/79A" onclick="selectModel(this)">RK705138/79A</button><button type="button" class="model-chip" data-full="Tefal RK705138/79B" onclick="selectModel(this)">RK705138/79B</button><button type="button" class="model-chip" data-full="Tefal RK705138/79C" onclick="selectModel(this)">RK705138/79C</button><button type="button" class="model-chip" data-full="Tefal RK705826/79A" onclick="selectModel(this)">RK705826/79A</button><button type="button" class="model-chip" data-full="Tefal RK705826/79B" onclick="selectModel(this)">RK705826/79B</button><button type="button" class="model-chip" data-full="Tefal RK705826/79C" onclick="selectModel(this)">RK705826/79C</button><button type="button" class="model-chip" data-full="Tefal RK705840/79A" onclick="selectModel(this)">RK705840/79A</button><button type="button" class="model-chip" data-full="Tefal RK705840/79B" onclick="selectModel(this)">RK705840/79B</button><button type="button" class="model-chip" data-full="Tefal RK705860/79A" onclick="selectModel(this)">RK705860/79A</button><button type="button" class="model-chip" data-full="Tefal RK705860/79B" onclick="selectModel(this)">RK705860/79B</button><button type="button" class="model-chip" data-full="Tefal RK708865/79A" onclick="selectModel(this)">RK708865/79A</button><button type="button" class="model-chip" data-full="Tefal RK321A32" onclick="selectModel(this)">RK321A32</button><button type="button" class="model-chip" data-full="Tefal RK321A32/79A" onclick="selectModel(this)">RK321A32/79A</button><button type="button" class="model-chip" data-full="Tefal RK321A34/79A" onclick="selectModel(this)">RK321A34/79A</button><button type="button" class="model-chip" data-full="Tefal RK104670/79" onclick="selectModel(this)">RK104670/79</button><button type="button" class="model-chip" data-full="Tefal RK104670/89" onclick="selectModel(this)">RK104670/89</button><button type="button" class="model-chip" data-full="Tefal RK104671/79" onclick="selectModel(this)">RK104671/79</button><button type="button" class="model-chip" data-full="Tefal RK104671/89" onclick="selectModel(this)">RK104671/89</button><button type="button" class="model-chip" data-full="Tefal RK104E66/79A" onclick="selectModel(this)">RK104E66/79A</button><button type="button" class="model-chip" data-full="Tefal RK104P65/79A" onclick="selectModel(this)">RK104P65/79A</button><button type="button" class="model-chip" data-full="Tefal RK104PTH/79A" onclick="selectModel(this)">RK104PTH/79A</button><button type="button" class="model-chip" data-full="Tefal RK105670/79" onclick="selectModel(this)">RK105670/79</button><button type="button" class="model-chip" data-full="Tefal RK105670/89" onclick="selectModel(this)">RK105670/89</button><button type="button" class="model-chip" data-full="Tefal RK105671/79" onclick="selectModel(this)">RK105671/79</button><button type="button" class="model-chip" data-full="Tefal RK105671/88A" onclick="selectModel(this)">RK105671/88A</button><button type="button" class="model-chip" data-full="Tefal RK105671/89" onclick="selectModel(this)">RK105671/89</button><button type="button" class="model-chip" data-full="Tefal RK105865/79A" onclick="selectModel(this)">RK105865/79A</button><button type="button" class="model-chip" data-full="Tefal RK105P65/79A" onclick="selectModel(this)">RK105P65/79A</button><button type="button" class="model-chip" data-full="Tefal RK105PTH/88A" onclick="selectModel(this)">RK105PTH/88A</button><button type="button" class="model-chip" data-full="Tefal RK106670/79" onclick="selectModel(this)">RK106670/79</button><button type="button" class="model-chip" data-full="Tefal RK106670/89" onclick="selectModel(this)">RK106670/89</button><button type="button" class="model-chip" data-full="Tefal RK106671/79" onclick="selectModel(this)">RK106671/79</button><button type="button" class="model-chip" data-full="Tefal RK106671/88A" onclick="selectModel(this)">RK106671/88A</button><button type="button" class="model-chip" data-full="Tefal RK106671/89" onclick="selectModel(this)">RK106671/89</button><button type="button" class="model-chip" data-full="Tefal RK106870/79A" onclick="selectModel(this)">RK106870/79A</button><button type="button" class="model-chip" data-full="Tefal RK106P65/79A" onclick="selectModel(this)">RK106P65/79A</button><button type="button" class="model-chip" data-full="Tefal RK106PTH/88A" onclick="selectModel(this)">RK106PTH/88A</button><button type="button" class="model-chip" data-full="Tefal RK202EUS" onclick="selectModel(this)">RK202EUS</button><button type="button" class="model-chip" data-full="Tefal RK202E00/79A" onclick="selectModel(this)">RK202E00/79A</button><button type="button" class="model-chip" data-full="Tefal RK202E70/89A" onclick="selectModel(this)">RK202E70/89A</button><button type="button" class="model-chip" data-full="Tefal RK203E25/79A" onclick="selectModel(this)">RK203E25/79A</button><button type="button" class="model-chip" data-full="Tefal RK203E27/79A" onclick="selectModel(this)">RK203E27/79A</button><button type="button" class="model-chip" data-full="Tefal RK302E00/79A" onclick="selectModel(this)">RK302E00/79A</button><button type="button" class="model-chip" data-full="Tefal RK302E00/89A" onclick="selectModel(this)">RK302E00/89A</button><button type="button" class="model-chip" data-full="Tefal RK302E01/89A" onclick="selectModel(this)">RK302E01/89A</button><button type="button" class="model-chip" data-full="Tefal RK302E15/79" onclick="selectModel(this)">RK302E15/79</button><button type="button" class="model-chip" data-full="Tefal RK302E15/89" onclick="selectModel(this)">RK302E15/89</button><button type="button" class="model-chip" data-full="Tefal RK302E16/79A" onclick="selectModel(this)">RK302E16/79A</button><button type="button" class="model-chip" data-full="Tefal RK302E30/79A" onclick="selectModel(this)">RK302E30/79A</button><button type="button" class="model-chip" data-full="Tefal RK302E30/89A" onclick="selectModel(this)">RK302E30/89A</button><button type="button" class="model-chip" data-full="Tefal RK302E31/79A" onclick="selectModel(this)">RK302E31/79A</button><button type="button" class="model-chip" data-full="Tefal RK302E50/79A" onclick="selectModel(this)">RK302E50/79A</button><button type="button" class="model-chip" data-full="Tefal RK302E50/89A" onclick="selectModel(this)">RK302E50/89A</button><button type="button" class="model-chip" data-full="Tefal RK302E70/79A" onclick="selectModel(this)">RK302E70/79A</button><button type="button" class="model-chip" data-full="Tefal RK302E70/89A" onclick="selectModel(this)">RK302E70/89A</button><button type="button" class="model-chip" data-full="Tefal RK306E30/79A" onclick="selectModel(this)">RK306E30/79A</button><button type="button" class="model-chip" data-full="Tefal CY4000US/7D" onclick="selectModel(this)">CY4000US/7D</button><button type="button" class="model-chip" data-full="Tefal CY400015/7D" onclick="selectModel(this)">CY400015/7D</button><button type="button" class="model-chip" data-full="Tefal CY400015/7DA" onclick="selectModel(this)">CY400015/7DA</button><button type="button" class="model-chip" data-full="Tefal CY400051/7D" onclick="selectModel(this)">CY400051/7D</button><button type="button" class="model-chip" data-full="Tefal CY400052/7D" onclick="selectModel(this)">CY400052/7D</button><button type="button" class="model-chip" data-full="Tefal CY400053/7D" onclick="selectModel(this)">CY400053/7D</button><button type="button" class="model-chip" data-full="Tefal CY400070/7D" onclick="selectModel(this)">CY400070/7D</button><button type="button" class="model-chip" data-full="Tefal CY400070/7DA" onclick="selectModel(this)">CY400070/7DA</button></div>
+            </div>
+            <div class="brand-group" data-brand="telefunken">
+                <div class="brand-group-title">Telefunken</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Telefunken TFL-CO501" onclick="selectModel(this)">TFL-CO501</button></div>
+            </div>
+            <div class="brand-group" data-brand="unit">
+                <div class="brand-group-title">Unit</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Unit USP-800M" onclick="selectModel(this)">USP-800M</button><button type="button" class="model-chip" data-full="Unit USP-861" onclick="selectModel(this)">USP-861</button><button type="button" class="model-chip" data-full="Unit USP-1010D" onclick="selectModel(this)">USP-1010D</button><button type="button" class="model-chip" data-full="Unit USP-1020D" onclick="selectModel(this)">USP-1020D</button><button type="button" class="model-chip" data-full="Unit USP-1030D" onclick="selectModel(this)">USP-1030D</button><button type="button" class="model-chip" data-full="Unit USP-1040D" onclick="selectModel(this)">USP-1040D</button><button type="button" class="model-chip" data-full="Unit USP-1050" onclick="selectModel(this)">USP-1050</button><button type="button" class="model-chip" data-full="Unit USP-1060D" onclick="selectModel(this)">USP-1060D</button><button type="button" class="model-chip" data-full="Unit USP-1070D" onclick="selectModel(this)">USP-1070D</button><button type="button" class="model-chip" data-full="Unit USP-1080D" onclick="selectModel(this)">USP-1080D</button><button type="button" class="model-chip" data-full="Unit USP-1090D" onclick="selectModel(this)">USP-1090D</button><button type="button" class="model-chip" data-full="Unit USP-1095D" onclick="selectModel(this)">USP-1095D</button><button type="button" class="model-chip" data-full="Unit USP-1100D" onclick="selectModel(this)">USP-1100D</button><button type="button" class="model-chip" data-full="Unit USP-1200S" onclick="selectModel(this)">USP-1200S</button><button type="button" class="model-chip" data-full="Unit USP-1210S" onclick="selectModel(this)">USP-1210S</button><button type="button" class="model-chip" data-full="Unit USP-1220S" onclick="selectModel(this)">USP-1220S</button></div>
+            </div>
+            <div class="brand-group" data-brand="ves">
+                <div class="brand-group-title">VES</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="VES SK-A11" onclick="selectModel(this)">SK-A11</button><button type="button" class="model-chip" data-full="VES SK-A12" onclick="selectModel(this)">SK-A12</button></div>
+            </div>
+            <div class="brand-group" data-brand="viconte">
+                <div class="brand-group-title">Viconte</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Viconte VC-600" onclick="selectModel(this)">VC-600</button><button type="button" class="model-chip" data-full="Viconte VC-601" onclick="selectModel(this)">VC-601</button><button type="button" class="model-chip" data-full="Viconte VC-607" onclick="selectModel(this)">VC-607</button></div>
+            </div>
+            <div class="brand-group" data-brand="vimar">
+                <div class="brand-group-title">Vimar</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Vimar VMC-261" onclick="selectModel(this)">VMC-261</button></div>
+            </div>
+            <div class="brand-group" data-brand="vitek">
+                <div class="brand-group-title">Vitek</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Vitek VT-4200" onclick="selectModel(this)">VT-4200</button><button type="button" class="model-chip" data-full="Vitek VT-4201 SR" onclick="selectModel(this)">VT-4201 SR</button><button type="button" class="model-chip" data-full="Vitek VT-4204" onclick="selectModel(this)">VT-4204</button><button type="button" class="model-chip" data-full="Vitek VT-4205" onclick="selectModel(this)">VT-4205</button><button type="button" class="model-chip" data-full="Vitek VT-4206" onclick="selectModel(this)">VT-4206</button><button type="button" class="model-chip" data-full="Vitek VT-4207" onclick="selectModel(this)">VT-4207</button><button type="button" class="model-chip" data-full="Vitek VT-4213" onclick="selectModel(this)">VT-4213</button><button type="button" class="model-chip" data-full="Vitek VT-4214" onclick="selectModel(this)">VT-4214</button><button type="button" class="model-chip" data-full="Vitek VT-4271 CM" onclick="selectModel(this)">VT-4271 CM</button></div>
+            </div>
+            <div class="brand-group" data-brand="vitesse">
+                <div class="brand-group-title">Vitesse</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Vitesse VS-510" onclick="selectModel(this)">VS-510</button><button type="button" class="model-chip" data-full="Vitesse VS-511" onclick="selectModel(this)">VS-511</button><button type="button" class="model-chip" data-full="Vitesse VS-513" onclick="selectModel(this)">VS-513</button><button type="button" class="model-chip" data-full="Vitesse VS-516" onclick="selectModel(this)">VS-516</button><button type="button" class="model-chip" data-full="Vitesse VS-517" onclick="selectModel(this)">VS-517</button><button type="button" class="model-chip" data-full="Vitesse VS-518" onclick="selectModel(this)">VS-518</button><button type="button" class="model-chip" data-full="Vitesse VS-519" onclick="selectModel(this)">VS-519</button><button type="button" class="model-chip" data-full="Vitesse VS-520" onclick="selectModel(this)">VS-520</button><button type="button" class="model-chip" data-full="Vitesse VS-521" onclick="selectModel(this)">VS-521</button><button type="button" class="model-chip" data-full="Vitesse VS-522" onclick="selectModel(this)">VS-522</button><button type="button" class="model-chip" data-full="Vitesse VS-523" onclick="selectModel(this)">VS-523</button><button type="button" class="model-chip" data-full="Vitesse VS-524" onclick="selectModel(this)">VS-524</button><button type="button" class="model-chip" data-full="Vitesse VS-525" onclick="selectModel(this)">VS-525</button><button type="button" class="model-chip" data-full="Vitesse VS-526" onclick="selectModel(this)">VS-526</button><button type="button" class="model-chip" data-full="Vitesse VS-529" onclick="selectModel(this)">VS-529</button><button type="button" class="model-chip" data-full="Vitesse VS-570" onclick="selectModel(this)">VS-570</button><button type="button" class="model-chip" data-full="Vitesse VS-571" onclick="selectModel(this)">VS-571</button><button type="button" class="model-chip" data-full="Vitesse VS-573" onclick="selectModel(this)">VS-573</button><button type="button" class="model-chip" data-full="Vitesse VS-574" onclick="selectModel(this)">VS-574</button><button type="button" class="model-chip" data-full="Vitesse VS-576" onclick="selectModel(this)">VS-576</button><button type="button" class="model-chip" data-full="Vitesse VS-577" onclick="selectModel(this)">VS-577</button><button type="button" class="model-chip" data-full="Vitesse VS-578" onclick="selectModel(this)">VS-578</button><button type="button" class="model-chip" data-full="Vitesse VS-581" onclick="selectModel(this)">VS-581</button><button type="button" class="model-chip" data-full="Vitesse VS-582" onclick="selectModel(this)">VS-582</button><button type="button" class="model-chip" data-full="Vitesse VS-584" onclick="selectModel(this)">VS-584</button><button type="button" class="model-chip" data-full="Vitesse VS-586" onclick="selectModel(this)">VS-586</button><button type="button" class="model-chip" data-full="Vitesse VS-590" onclick="selectModel(this)">VS-590</button><button type="button" class="model-chip" data-full="Vitesse VS-590GD" onclick="selectModel(this)">VS-590GD</button><button type="button" class="model-chip" data-full="Vitesse VS-590GN" onclick="selectModel(this)">VS-590GN</button><button type="button" class="model-chip" data-full="Vitesse VS-591" onclick="selectModel(this)">VS-591</button><button type="button" class="model-chip" data-full="Vitesse VS-592" onclick="selectModel(this)">VS-592</button><button type="button" class="model-chip" data-full="Vitesse VS-593" onclick="selectModel(this)">VS-593</button><button type="button" class="model-chip" data-full="Vitesse VS-594" onclick="selectModel(this)">VS-594</button><button type="button" class="model-chip" data-full="Vitesse VS-597" onclick="selectModel(this)">VS-597</button><button type="button" class="model-chip" data-full="Vitesse VS-598PK" onclick="selectModel(this)">VS-598PK</button><button type="button" class="model-chip" data-full="Vitesse VS-599" onclick="selectModel(this)">VS-599</button><button type="button" class="model-chip" data-full="Vitesse VS-3002" onclick="selectModel(this)">VS-3002</button><button type="button" class="model-chip" data-full="Vitesse VS-3003" onclick="selectModel(this)">VS-3003</button><button type="button" class="model-chip" data-full="Vitesse VS-3004" onclick="selectModel(this)">VS-3004</button><button type="button" class="model-chip" data-full="Vitesse VS-3005" onclick="selectModel(this)">VS-3005</button><button type="button" class="model-chip" data-full="Vitesse VS-3006" onclick="selectModel(this)">VS-3006</button><button type="button" class="model-chip" data-full="Vitesse VS-3007" onclick="selectModel(this)">VS-3007</button><button type="button" class="model-chip" data-full="Vitesse VS-3009" onclick="selectModel(this)">VS-3009</button><button type="button" class="model-chip" data-full="Vitesse VS-3019" onclick="selectModel(this)">VS-3019</button><button type="button" class="model-chip" data-full="Vitesse VS-3020" onclick="selectModel(this)">VS-3020</button></div>
+            </div>
+            <div class="brand-group" data-brand="weissgauff">
+                <div class="brand-group-title">Weissgauff</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Weissgauff MB-500" onclick="selectModel(this)">MB-500</button><button type="button" class="model-chip" data-full="Weissgauff MC-2050" onclick="selectModel(this)">MC-2050</button></div>
+            </div>
+            <div class="brand-group" data-brand="zelmer">
+                <div class="brand-group-title">Zelmer</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Zelmer EK1300" onclick="selectModel(this)">EK1300</button><button type="button" class="model-chip" data-full="Zelmer ZEK1300" onclick="selectModel(this)">ZEK1300</button></div>
+            </div>
+            <div class="brand-group" data-brand="zigmund & shtain">
+                <div class="brand-group-title">Zigmund & Shtain</div>
+                <div class="model-chips"><button type="button" class="model-chip" data-full="Zigmund & Shtain MC-D31" onclick="selectModel(this)">MC-D31</button><button type="button" class="model-chip" data-full="Zigmund & Shtain MC-D31G" onclick="selectModel(this)">MC-D31G</button><button type="button" class="model-chip" data-full="Zigmund & Shtain MC-DS31G" onclick="selectModel(this)">MC-DS31G</button><button type="button" class="model-chip" data-full="Zigmund & Shtain MC-DS31R" onclick="selectModel(this)">MC-DS31R</button><button type="button" class="model-chip" data-full="Zigmund & Shtain MC-D35" onclick="selectModel(this)">MC-D35</button><button type="button" class="model-chip" data-full="Zigmund & Shtain MC-D50" onclick="selectModel(this)">MC-D50</button><button type="button" class="model-chip" data-full="Zigmund & Shtain MC-DS38P" onclick="selectModel(this)">MC-DS38P</button></div>
+            </div>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <footer>
+        Безопасная отправка по всей России через Авито Доставку (Яндекс, Авито, Почта России, 5Post, СДЭК, Boxberry).
+    </footer>
+</div>
+
+<script>
+    // === НАСТРОЙКИ КОНТАКТОВ (ЗАМЕНИТЕ НА СВОИ) ===
+    const WHATSAPP_PHONE = "79859633320"; // Ваш номер телефона в формате 79991234567 без плюса
+    const AVITO_PROFILE_URL = "https://www.avito.ru/moskva/bytovaya_tehnika/universalnaya_chasha_dlya_multivarki_2.0l_4rmc-02_2266691234"; // Вставьте прямую ссылку на ваш профиль Авито
+    // ===============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const avitoLink = document.getElementById('avito-link');
+        if (avitoLink) avitoLink.href = AVITO_PROFILE_URL;
+
+        const searchInput = document.getElementById('model-search');
+        const searchBtn = document.getElementById('search-btn');
+        const clearBtn = document.getElementById('clear-btn');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', filterModels);
+            searchInput.addEventListener('keyup', filterModels);
+            searchInput.addEventListener('search', filterModels);
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    filterModels();
+                }
+            });
+        }
+        if (searchBtn) {
+            searchBtn.addEventListener('click', filterModels);
+        }
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                filterModels();
+                searchInput.focus();
+            });
+        }
+    });
+
+    function buildMessage() {
+        const model = document.getElementById('model').value.trim();
+        const dims = document.getElementById('dims').value.trim();
+        const wishes = document.getElementById('wishes').value.trim();
+
+        let text = "Здравствуйте! Нужен подбор чаши для мультиварки.\n";
+        text += model ? `• Модель: ${model}\n` : "• Модель: (укажу в чате)\n";
+        if (dims) text += `• Размеры чаши: ${dims}\n`;
+        if (wishes) text += `• Пожелания: ${wishes}\n`;
+        return text;
+    }
+
+    function sendToWhatsApp() {
+        const text = encodeURIComponent(buildMessage());
+        window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${text}`, '_blank');
+    }
+
+    function copyTextForAvito() {
+        const text = buildMessage();
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => {
+                document.getElementById('copy-status').textContent = "Текст заявки скопирован в буфер обмена — просто вставьте его в сообщение на Авито.";
+            });
+        }
+    }
+
+    function selectModel(btn) {
+        const fullModel = btn.getAttribute('data-full');
+        const input = document.getElementById('model');
+        input.value = fullModel;
+        document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+        input.focus();
+    }
+
+    function normalizeSearch(str) {
+        return str.toLowerCase().replace(/[\s\-_\/]/g, '');
+    }
+
+    function filterModels() {
+        const rawQuery = document.getElementById('model-search').value.trim();
+        const normQuery = normalizeSearch(rawQuery);
+        const groups = document.querySelectorAll('#models-list .brand-group');
+        const clearBtn = document.getElementById('clear-btn');
+        const statusEl = document.getElementById('search-status');
+        let matchedCount = 0;
+
+        if (clearBtn) {
+            clearBtn.style.display = rawQuery ? 'inline-block' : 'none';
+        }
+
+        groups.forEach(group => {
+            const brand = group.getAttribute('data-brand');
+            const normBrand = normalizeSearch(brand);
+            const chips = group.querySelectorAll('.model-chip');
+            let groupHasMatch = false;
+
+            if (normQuery && normBrand.includes(normQuery)) {
+                groupHasMatch = true;
+                chips.forEach(chip => {
+                    chip.style.display = 'inline-block';
+                    matchedCount++;
+                });
+            } else {
+                chips.forEach(chip => {
+                    const fullText = chip.getAttribute('data-full');
+                    const normFull = normalizeSearch(fullText);
+                    if (!normQuery || normFull.includes(normQuery)) {
+                        chip.style.display = 'inline-block';
+                        groupHasMatch = true;
+                        matchedCount++;
+                    } else {
+                        chip.style.display = 'none';
+                    }
+                });
+            }
+
+            group.style.display = groupHasMatch ? 'block' : 'none';
+        });
+
+        document.getElementById('models-no-results').style.display = matchedCount > 0 ? 'none' : 'block';
+        if (statusEl) {
+            statusEl.textContent = rawQuery ? `Найдено моделей: ${matchedCount}` : '';
+        }
+    }
+</script>
+
+</body>
+</html>
